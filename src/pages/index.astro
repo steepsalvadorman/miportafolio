@@ -42,10 +42,6 @@ const university = education[0];
 const currentSince = currentJob?.period.split('–')[0]?.trim();
 const firstYear = firstJob?.period.match(/\d{4}/)?.[0];
 
-const stack = [
-  ...new Set(skills.filter((group) => group.category !== 'Idiomas').flatMap((group) => group.skills)),
-].filter((skill) => skill.length < 20);
-
 const credentialTitles = [
   'Data Science: Machine Learning',
   'Oracle Cloud Infrastructure 2022 Foundations Associate',
@@ -282,19 +278,6 @@ const personSchema = {
       }
     </dl>
   </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      {
-        [...stack, ...stack].map((tech) => (
-          <span class="ticker-item">
-            {tech}
-            <span class="text-magenta">/</span>
-          </span>
-        ))
-      }
-    </div>
-  </div>
 
   <section id="proyectos" aria-labelledby="proyectos-titulo" class="flex flex-col gap-12">
     <SectionHeading
