@@ -1,21 +1,17 @@
 ---
+import PixelTitle from './PixelTitle.astro';
 interface Props {
   id: string;
-  index: string;
   label: string;
   title: string;
   intro?: string;
 }
 
-const { id, index, label, title, intro } = Astro.props;
+const { id, label, title, intro } = Astro.props;
 ---
 
-<header data-reveal class="flex max-w-[680px] flex-col gap-4">
-  <p class="hud-label">
-    <span class="hud-index">{index}</span>
-    <span class="hud-rule" aria-hidden="true"></span>
-    {label}
-  </p>
-  <h2 id={id} class="text-4xl text-ink md:text-5xl">{title}</h2>
+<header class="flex max-w-[680px] flex-col gap-4">
+  <h2 id={id}><PixelTitle text={label} /></h2>
+  <p class="text-2xl font-semibold text-ink">{title}</p>
   {intro && <p class="text-lg text-ink-muted">{intro}</p>}
 </header>

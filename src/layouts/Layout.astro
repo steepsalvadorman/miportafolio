@@ -17,8 +17,6 @@ const {
   noindex = false,
 } = Astro.props;
 
-const favicon =
-  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%230b0f0e'/><path d='M4 9h3M4 16h3M4 23h3M25 9h3M25 16h3M25 23h3' stroke='%23f2b84b' stroke-width='3'/><rect x='8' y='5' width='16' height='22' rx='2' fill='%23111816' stroke='%235eead4' stroke-width='1.5'/><path d='M12 12l4 4-4 4M17 21h4' fill='none' stroke='%235eead4' stroke-width='2'/></svg>";
 ---
 
 <!doctype html>
@@ -29,24 +27,18 @@ const favicon =
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#0b0f0e" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#211923" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:site_name" content="Steep Salvador" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/field.svg" />
+    <meta property="og:image" content="/valle-primitivo.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/field.svg" />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta name="twitter:image" content="/valle-primitivo.webp" />
+    <link rel="icon" type="image/webp" href="/daibot.webp" />
     <script is:inline>
       document.documentElement.classList.add('js');
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -68,70 +60,6 @@ const favicon =
       <slot />
     </main>
     <SiteFooter />
-    <div class="horizon" aria-hidden="true"></div>
-    <div class="scanlines" aria-hidden="true"></div>
 
-    <script>
-      const root = document.documentElement;
-
-      const intro = document.querySelector<HTMLElement>('[data-intro]');
-      if (intro && root.classList.contains('intro-on')) {
-        const endIntro = () => {
-          root.classList.remove('intro-on');
-          try {
-            sessionStorage.setItem('introVista', '1');
-          } catch {}
-          window.removeEventListener('keydown', endIntro);
-        };
-        intro.addEventListener('animationend', (event) => {
-          if (event.target === intro) endIntro();
-        });
-        intro.querySelector('[data-intro-skip]')?.addEventListener('click', endIntro);
-        window.addEventListener('keydown', endIntro);
-        window.setTimeout(endIntro, 7000);
-      }
-
-      const paintClock = () => {
-        const time = new Intl.DateTimeFormat('es-PE', { hour: '2-digit', minute: '2-digit' }).format(new Date());
-        document.querySelectorAll<HTMLElement>('[data-clock-text]').forEach((node) => {
-          node.textContent = time;
-        });
-      };
-
-      paintClock();
-      window.setInterval(paintClock, 1000);
-
-      if (root.classList.contains('motion-ok')) {
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add('is-visible');
-              revealObserver.unobserve(entry.target);
-            });
-          },
-          { rootMargin: '0px 0px -10% 0px' },
-        );
-        document.querySelectorAll('[data-reveal]').forEach((node) => revealObserver.observe(node));
-
-        const words = Array.from(document.querySelectorAll<HTMLElement>('[data-tagline] .tagline-word'));
-        const wordObserver = new IntersectionObserver(
-          (entries) => {
-            const crossing = entries
-              .filter((entry) => entry.isIntersecting)
-              .map((entry) => entry.target as HTMLElement)
-              .sort((a, b) => words.indexOf(a) - words.indexOf(b));
-
-            crossing.forEach((word, order) => {
-              word.style.transitionDelay = `${order * 90}ms`;
-              word.classList.add('is-lit');
-              wordObserver.unobserve(word);
-            });
-          },
-          { rootMargin: '0px 0px -35% 0px' },
-        );
-        words.forEach((word) => wordObserver.observe(word));
-      }
-    </script>
   </body>
 </html>

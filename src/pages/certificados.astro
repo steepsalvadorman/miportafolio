@@ -1,4 +1,5 @@
 ---
+import PixelTitle from '../components/PixelTitle.astro';
 import Layout from '../layouts/Layout.astro';
 import AeroWindow from '../components/AeroWindow.astro';
 import { certificates } from '../data/certificates';
@@ -10,10 +11,10 @@ import { certificates } from '../data/certificates';
   current="certificados"
 >
   <AeroWindow caption="Certificados" labelledBy="certificados-titulo">
-    <a href="/" class="inline-flex min-h-11 w-max items-center text-sm">Volver al inicio</a>
+    <a href="/#formacion" class="inline-flex min-h-11 w-max items-center text-sm">Volver a formación</a>
     <div class="flex max-w-[680px] flex-col gap-3">
       <p class="text-sm font-semibold text-atrium">{certificates.length} registros</p>
-      <h1 id="certificados-titulo" class="max-w-[680px] text-4xl text-ink md:text-5xl">Cursos y certificados</h1>
+      <h1 id="certificados-titulo" class="max-w-[680px] text-4xl text-ink md:text-5xl"><PixelTitle text="Cursos y certificados" /></h1>
       <p class="text-lg text-ink-muted">Un curso no es una certificación del fabricante.</p>
     </div>
     <ul class="flex flex-col divide-y divide-line">

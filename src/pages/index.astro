@@ -1,4 +1,6 @@
 ---
+import PixelTitle from '../components/PixelTitle.astro';
+import ValleyEntrance from '../components/ValleyEntrance.astro';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import type { IconName } from '../components/Icon.astro';
@@ -101,27 +103,6 @@ const contributions: { icon: IconName; title: string; description: string; href:
 
 const interestIcons: IconName[] = ['cpu', 'terminal', 'network', 'dna'];
 
-// Formas de onda del analizador lógico: dos periodos seguidos para poder desplazarlas en bucle.
-const scopeWidth = 1200;
-const square = (bits: number[], step: number, low: number, high: number) =>
-  [...bits, ...bits]
-    .map((bit, index) => {
-      const x = index * step;
-      const y = bit ? high : low;
-      return `${index === 0 ? 'M' : 'L'}${x} ${y}H${x + step}`;
-    })
-    .join('');
-const clockBits = Array.from({ length: 40 }, (_, index) => index % 2);
-const dataBits = [1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1];
-const scopeClock = square(clockBits, scopeWidth / clockBits.length, 38, 14);
-const scopeData = square(dataBits, scopeWidth / dataBits.length, 84, 60);
-const scopeSensor = Array.from({ length: (scopeWidth * 2) / 10 + 1 }, (_, index) => {
-  const x = index * 10;
-  const t = (x / scopeWidth) * Math.PI * 2;
-  const y = 122 - 14 * Math.sin(t * 3) - 5 * Math.sin(t * 11);
-  return `${index === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`;
-}).join('');
-
 const taglineLines = [
   { text: 'Software conectado con la operación.', accent: false },
   { text: 'Calidad integrada a cada entrega.', accent: true },
@@ -166,37 +147,20 @@ const personSchema = {
 };
 ---
 
-<Layout title="Steep Salvador | Ingeniería de software, backend y QA" current="inicio">
+<Layout title={`${personalInfo.name} | ${personalInfo.headline}`} description="Portafolio de Steep Salvador, desarrollador full stack. Proyectos en Rust, automatización e integración industrial. Intereses en Linux, ingeniería inversa y videojuegos." current="inicio">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
-  <script is:inline slot="head">
-    try {
-      if (document.documentElement.classList.contains('motion-ok') && !sessionStorage.getItem('introVista')) {
-        document.documentElement.classList.add('intro-on');
-      }
-    } catch (error) {}
-  </script>
+  <ValleyEntrance />
 
-  <div class="intro" data-intro>
-    <div class="intro-layer intro-stars" aria-hidden="true"></div>
-    <div class="intro-layer intro-streaks" aria-hidden="true"></div>
-    <div class="intro-layer intro-grid" aria-hidden="true"></div>
-    <div class="intro-stage" aria-hidden="true">
-      <p class="intro-title">{personalInfo.name}</p>
-      <p class="intro-sub">{personalInfo.title} · Backend · QA · Integración</p>
-    </div>
-    <button type="button" class="intro-skip" data-intro-skip>Saltar intro</button>
-  </div>
-
-  <section aria-labelledby="hero-titulo" class="relative flex flex-col gap-12 pt-6 lg:pt-12">
+  <section id="portafolio" tabindex="-1" aria-labelledby="hero-titulo" class="relative flex flex-col gap-12 pt-6 lg:pt-12">
     <div class="grid items-center gap-12 lg:grid-cols-12">
-      <div class="flex flex-col gap-6 lg:col-span-7" data-reveal>
+      <div class="flex flex-col gap-6 lg:col-span-7">
         <p class="hud-label">
           <span class="hud-dot" aria-hidden="true"></span>
           {personalInfo.name} · {personalInfo.title}
         </p>
-        <h1 id="hero-titulo" class="hero-title max-w-[680px] text-5xl lg:text-6xl">
+        <h2 id="hero-titulo" class="hero-title max-w-[680px] text-5xl lg:text-6xl">
           Desarrollo software e integro sistemas para <span class="hero-accent" data-text="entornos críticos.">entornos críticos.</span>
-        </h1>
+        </h2>
         <p class="max-w-[680px] text-lg text-ink-muted">{summary}</p>
         <div class="flex flex-wrap items-center gap-4">
           <a href={email} class="btn btn-dune">
@@ -208,16 +172,12 @@ const personSchema = {
             Descargar CV
           </a>
         </div>
-        <p class="hero-typed" aria-hidden="true" style="--chars: 49">
-          <span>&gt; sys.status: online // lima.pe // 12.0464S 77.0428W</span>
-        </p>
+
       </div>
 
       <aside
         class="id-card hud-frame lg:col-span-5"
         aria-labelledby="perfil-titulo"
-        data-reveal
-        style="--reveal-delay: 150ms"
       >
         <div class="flex items-center justify-between gap-4">
           <h2 id="perfil-titulo" class="hud-label">Perfil</h2>
@@ -250,24 +210,7 @@ const personSchema = {
       </aside>
     </div>
 
-    <div class="scope" aria-hidden="true" data-reveal style="--reveal-delay: 200ms">
-      <p class="scope-head">
-        <span>LOGIC ANALYZER</span>
-        <span>CH1 CLK</span>
-        <span>CH2 RS-232 RX</span>
-        <span>CH3 SENSOR</span>
-        <span>9600 8N1</span>
-      </p>
-      <svg class="scope-screen" viewBox={`0 0 ${scopeWidth} 150`} preserveAspectRatio="none">
-        <g class="scope-run">
-          <path d={scopeClock} stroke="#f2b84b"></path>
-          <path d={scopeData} stroke="#5eead4"></path>
-          <path d={scopeSensor} stroke="#82aaff"></path>
-        </g>
-      </svg>
-    </div>
-
-    <dl class="stats" data-reveal style="--reveal-delay: 300ms">
+    <dl class="stats">
       {
         stats.map((stat) => (
           <div class="stat">
@@ -282,22 +225,21 @@ const personSchema = {
   <section id="proyectos" aria-labelledby="proyectos-titulo" class="flex flex-col gap-12">
     <SectionHeading
       id="proyectos-titulo"
-      index="01"
       label="Proyectos"
       title="Código que puedes revisar"
       intro="Balanzas industriales, un bot en tiempo real y una arquitectura de microservicios. Debajo, visión por computadora, sistemas distribuidos y comunidad."
     />
     <ul class="grid gap-6 lg:grid-cols-3">
       {
-        featured.map((project, index) => (
-          <li class="min-w-0" data-reveal style={`--reveal-delay: ${index * 100}ms`}>
-            <ProjectCard project={project} anchor={projectAnchor(project.id)} index={index + 1} />
+        featured.map((project) => (
+          <li class="min-w-0">
+            <ProjectCard project={project} anchor={projectAnchor(project.id)} />
           </li>
         ))
       }
     </ul>
 
-    <div class="flex flex-col gap-4" data-reveal>
+    <div class="flex flex-col gap-4">
       <h3 class="hud-label">Otros proyectos</h3>
       <ul class="archive">
         {
@@ -330,15 +272,14 @@ const personSchema = {
   <section id="aportaciones" aria-labelledby="aportaciones-titulo" class="flex flex-col gap-12">
     <SectionHeading
       id="aportaciones-titulo"
-      index="02"
       label="Aportaciones"
       title="Dónde aporto en un equipo"
       intro="Cuatro frentes, cada uno con su evidencia en esta página."
     />
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
-        contributions.map((item, index) => (
-          <li class="panel panel-hover flex flex-col gap-4 p-6" data-reveal style={`--reveal-delay: ${index * 100}ms`}>
+        contributions.map((item) => (
+          <li class="panel panel-hover flex flex-col gap-4 p-6">
             <span class="icon-box">
               <Icon name={item.icon} class="size-6" />
             </span>
@@ -363,9 +304,7 @@ const personSchema = {
       {
         taglineLines.map((line) => (
           <span class:list={['block', line.accent && 'tagline-accent']}>
-            {line.text.split(' ').map((word) => (
-              <span class="tagline-word">{word} </span>
-            ))}
+            {line.text}
           </span>
         ))
       }
@@ -375,7 +314,6 @@ const personSchema = {
   <section id="experiencia" aria-labelledby="experiencia-titulo" class="flex flex-col gap-12">
     <SectionHeading
       id="experiencia-titulo"
-      index="03"
       label="Experiencia"
       title="De la banca a la mina"
       intro={`${experience.length} empresas desde ${firstYear}. Primero los logros, después la trayectoria completa.`}
@@ -383,9 +321,9 @@ const personSchema = {
 
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
-        achievements.map((achievement, index) => (
-          <li class="panel panel-hover flex flex-col gap-3 p-6" data-reveal style={`--reveal-delay: ${index * 100}ms`}>
-            <span class="font-mono text-xs text-magenta">LOG_{String(index + 1).padStart(2, '0')}</span>
+        achievements.map((achievement) => (
+          <li class="panel panel-hover flex flex-col gap-3 p-6">
+
             <h3 class="text-xl text-ink">{achievement.title}</h3>
             <p class="text-base text-ink-muted">{achievement.description}</p>
           </li>
@@ -396,7 +334,7 @@ const personSchema = {
     <ol class="timeline">
       {
         experience.map((job, index) => (
-          <li class="timeline-item" data-reveal>
+          <li class="timeline-item">
             <span class:list={['timeline-node', index === 0 && 'is-current']} aria-hidden="true" />
             <div class="grid gap-4 md:grid-cols-12 md:gap-6">
               <div class="flex flex-col gap-2 md:col-span-4">
@@ -428,11 +366,11 @@ const personSchema = {
   <SkillsPanel skills={skills} />
 
   <section id="formacion" aria-labelledby="formacion-titulo" class="flex flex-col gap-12">
-    <SectionHeading id="formacion-titulo" index="05" label="Formación" title="Universidad y cursos" />
+    <SectionHeading id="formacion-titulo" label="Formación" title="Universidad y cursos" />
     <div class="grid gap-6 lg:grid-cols-12">
       {
         education.map((edu) => (
-          <article class="panel panel-accent flex flex-col gap-4 p-6 lg:col-span-5" data-reveal>
+          <article class="panel panel-accent flex flex-col gap-4 p-6 lg:col-span-5">
             <p class="hud-label">Universidad</p>
             <h3 class="text-3xl text-ink">{edu.institution}</h3>
             <p class="text-lg text-ink">{edu.degree}</p>
@@ -440,7 +378,7 @@ const personSchema = {
           </article>
         ))
       }
-      <div class="panel flex flex-col gap-4 p-6 lg:col-span-7" data-reveal style="--reveal-delay: 100ms">
+      <div class="panel flex flex-col gap-4 p-6 lg:col-span-7">
         <h3 class="text-xl text-ink">Cursos seleccionados</h3>
         <ul class="flex flex-col divide-y divide-line">
           {
@@ -463,9 +401,9 @@ const personSchema = {
   </section>
 
   <section id="intereses" aria-labelledby="intereses-titulo" class="flex flex-col gap-12">
-    <SectionHeading id="intereses-titulo" index="06" label="Intereses" title="Hacia dónde voy" />
+    <SectionHeading id="intereses-titulo" label="Intereses" title="Hacia dónde voy" />
     <div class="grid gap-6 lg:grid-cols-12">
-      <div class="panel panel-accent flex flex-col gap-6 p-6 lg:col-span-5" data-reveal>
+      <div class="panel panel-accent flex flex-col gap-6 p-6 lg:col-span-5">
         <p class="font-display text-3xl font-bold text-ink">{interestsSummary}</p>
         <div class="mt-auto flex flex-col gap-3">
           <h3 class="hud-label">Temas para conversar</h3>
@@ -474,7 +412,7 @@ const personSchema = {
           </ul>
         </div>
       </div>
-      <ol class="archive lg:col-span-7" data-reveal style="--reveal-delay: 100ms">
+      <ol class="archive lg:col-span-7">
         {
           interests.map((interest, index) => (
             <li class="interest-row">
@@ -493,8 +431,8 @@ const personSchema = {
   </section>
 
   <section id="preguntas" aria-labelledby="preguntas-titulo" class="flex flex-col gap-12">
-    <SectionHeading id="preguntas-titulo" index="07" label="Preguntas" title="Preguntas frecuentes" />
-    <div class="flex flex-col gap-3" data-reveal>
+    <SectionHeading id="preguntas-titulo" label="Preguntas" title="Preguntas frecuentes" />
+    <div class="flex flex-col gap-3">
       {
         faqs.map((faq) => (
           <details class="faq-item">
@@ -509,13 +447,9 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="contacto" aria-labelledby="contacto-titulo" class="cta-panel hud-frame" data-reveal>
+  <section id="contacto" aria-labelledby="contacto-titulo" class="cta-panel hud-frame">
     <div class="flex flex-col gap-6 lg:col-span-7">
-      <p class="hud-label">
-        <span class="text-magenta">08</span>
-        <span class="hud-rule" aria-hidden="true"></span>
-        Contacto
-      </p>
+      <p><PixelTitle text="Contacto" /></p>
       <h2 id="contacto-titulo" class="max-w-[680px] text-4xl text-ink md:text-5xl">
         ¿Tienes un sistema que construir, probar o integrar?
       </h2>

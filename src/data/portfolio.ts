@@ -39,6 +39,7 @@ export interface Interest {
 
 export const personalInfo = {
   name: 'Steep Salvador',
+  headline: 'Desarrollador full stack',
   title: 'Ingeniero de Sistemas',
   phone: '(+51) 941 435 268',
   email: 'steepbsm@gmail.com',
@@ -128,9 +129,17 @@ export const achievements: Achievement[] = [
 ];
 
 export const interestsSummary =
-  'Me interesan los problemas en los que el software tiene que interactuar con procesos reales, dispositivos o datos científicos.';
+  'Me gusta investigar cómo funcionan los sistemas, desde el kernel de Linux hasta las herramientas que conectan el software con dispositivos y datos científicos.';
 
 export const interests: Interest[] = [
+  {
+    title: 'Ingeniería inversa',
+    description: 'Estoy aprendiendo ingeniería inversa para entender cómo funciona un programa por dentro.',
+  },
+  {
+    title: 'Programación de videojuegos',
+    description: 'Me gusta programar videojuegos y experimentar con sus mecánicas.',
+  },
   {
     title: 'Programación de sistemas en Rust',
     description: 'Herramientas industriales y de bajo nivel escritas en Rust.',

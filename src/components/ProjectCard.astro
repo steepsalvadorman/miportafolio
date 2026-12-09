@@ -5,18 +5,21 @@ import type { Project } from '../data/portfolio';
 interface Props {
   project: Project;
   anchor: string;
-  index: number;
 }
 
-const { project, anchor, index } = Astro.props;
+const { project, anchor } = Astro.props;
+const illustrations: Record<string,string> = {
+  'WeighFlow IoT':'weighflow',
+  'DaiBot':'daibot',
+  'E-commerce en microservicios':'microservicios',
+};
+const illustration = illustrations[project.title];
 ---
 
 <article class="card">
+  {illustration && <img class="project-art" src={`/${illustration}.webp`} width="384" height="384" alt="" loading="lazy" />}
   <div class="card-inner">
-    <div class="flex items-center justify-between gap-4">
-      <span class="font-display text-5xl font-bold text-yellow">{String(index).padStart(2, '0')}</span>
-      <span class="hud-label">{project.technologies[0]}</span>
-    </div>
+
     <h3 id={anchor} class="text-2xl text-ink">{project.title}</h3>
     <p class="text-base text-ink-muted">{project.description}</p>
     <ul class="flex flex-wrap gap-2" aria-label={`Tecnologías de ${project.title}`}>

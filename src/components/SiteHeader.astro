@@ -8,6 +8,7 @@ interface Props {
 const { current } = Astro.props;
 
 const links = [
+  { href: '/#portafolio', label: 'Perfil', active: false },
   { href: '/#proyectos', label: 'Proyectos', active: false },
   { href: '/#experiencia', label: 'Experiencia', active: false },
   { href: '/certificados', label: 'Certificados', active: current === 'certificados' },
@@ -23,7 +24,7 @@ const tray = [
 ---
 
 <header class="taskbar">
-  <a href="/" aria-current={current === 'inicio' ? 'page' : undefined} class="task-start hidden md:inline-flex">Steep</a>
+  <a href="/" aria-current={current === 'inicio' ? 'page' : undefined} class="task-start hidden md:inline-flex">SS</a>
   <button
     type="button"
     data-menu-button
@@ -62,7 +63,7 @@ const tray = [
         ))
       }
     </ul>
-    <p data-clock-text class="px-2 text-sm font-semibold tabular-nums text-cyan">--:--</p>
+
   </div>
 
   <div
