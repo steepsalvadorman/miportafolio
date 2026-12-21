@@ -21,23 +21,24 @@ const languages =
   }) ?? [];
 ---
 
-<section id="tecnologias" aria-labelledby="tecnologias-titulo" class="flex flex-col gap-12">
+<section id="tecnologias" aria-labelledby="tecnologias-titulo" class="flex flex-col gap-6 sm:gap-12">
   <SectionHeading
     id="tecnologias-titulo"
     label="Tecnologías"
     title="Herramientas con las que trabajo"
     intro="Del backend y las pruebas a la nube, las bases de datos y el hardware industrial."
+    introFromSm
   />
 
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="card-stack grid sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {
       techSkills.map((group) => (
-        <div class="panel panel-hover flex flex-col gap-4 p-6">
+        <div class="panel panel-hover flex flex-col gap-1 px-4 py-3 sm:gap-4 sm:p-6">
           <div class="flex items-baseline justify-between gap-4">
-            <h3 class="text-xl text-cyan">{group.category}</h3>
+            <h3 class="text-base text-cyan sm:text-xl">{group.category}</h3>
             <span class="font-mono text-xs text-ink-muted">{String(group.skills.length).padStart(2, '0')}</span>
           </div>
-          <ul class="flex flex-wrap gap-2">
+          <ul class="chips-inline flex flex-wrap sm:gap-2">
             {group.skills.map((skill) => (
               <li class="chip">{skill}</li>
             ))}
@@ -46,13 +47,13 @@ const languages =
       ))
     }
 
-    <div class="panel panel-accent flex flex-col gap-4 p-6">
-      <h3 class="text-xl text-magenta">Idiomas</h3>
-      <dl class="flex flex-col divide-y divide-line">
+    <div class="panel panel-accent flex flex-col gap-2 px-4 py-3 sm:gap-4 sm:p-6">
+      <h3 class="text-base text-magenta sm:text-xl">Idiomas</h3>
+      <dl class="flex flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:gap-0 sm:divide-y sm:divide-line">
         {
           languages.map((lang) => (
-            <div class="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
-              <dt class="text-base text-ink">{lang.name}</dt>
+            <div class="flex items-center justify-between gap-2 sm:gap-4 sm:py-3 sm:first:pt-0 sm:last:pb-0">
+              <dt class="text-sm text-ink sm:text-base">{lang.name}</dt>
               <dd class:list={['level-tag', lang.level === 'Avanzado' && 'level-tag-high']}>{lang.level}</dd>
             </div>
           ))

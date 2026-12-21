@@ -21,7 +21,7 @@ const illustration = illustrations[project.title];
   <div class="card-inner">
 
     <h3 id={anchor} class="text-2xl text-ink">{project.title}</h3>
-    <p class="text-base text-ink-muted">{project.description}</p>
+    <p class="text-sm text-ink-muted sm:text-base">{project.description}</p>
     <ul class="flex flex-wrap gap-2" aria-label={`Tecnologías de ${project.title}`}>
       {project.technologies.map((tech) => <li class="chip">{tech}</li>)}
     </ul>

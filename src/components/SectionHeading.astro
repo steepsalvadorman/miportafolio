@@ -5,13 +5,15 @@ interface Props {
   label: string;
   title: string;
   intro?: string;
+  /** Oculta la introducción en móvil cuando solo anuncia lo que viene debajo. */
+  introFromSm?: boolean;
 }
 
-const { id, label, title, intro } = Astro.props;
+const { id, label, title, intro, introFromSm = false } = Astro.props;
 ---
 
-<header class="flex max-w-[680px] flex-col gap-4">
+<header class="flex max-w-[680px] flex-col gap-2 sm:gap-4">
   <h2 id={id}><PixelTitle text={label} /></h2>
-  <p class="text-2xl font-semibold text-ink">{title}</p>
-  {intro && <p class="text-lg text-ink-muted">{intro}</p>}
+  <p class="text-xl font-semibold text-ink sm:text-2xl">{title}</p>
+  {intro && <p class:list={['text-base text-ink-muted sm:text-lg', introFromSm && 'max-sm:hidden']}>{intro}</p>}
 </header>
