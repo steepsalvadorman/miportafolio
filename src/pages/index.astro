@@ -147,7 +147,7 @@ const personSchema = {
 };
 ---
 
-<Layout title={`${personalInfo.name} | ${personalInfo.headline}`} description="Portafolio de Steep Salvador, desarrollador full stack. Proyectos en Rust, automatización e integración industrial. Intereses en Linux, ingeniería inversa y videojuegos." current="inicio">
+<Layout title={`${personalInfo.name} | ${personalInfo.headline}`} description={`Portafolio de ${personalInfo.name}, ${personalInfo.headline.toLowerCase()}. ${summary}`} current="inicio">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
   <ValleyEntrance />
 
@@ -161,18 +161,6 @@ const personSchema = {
         <h2 id="hero-titulo" class="hero-title max-w-[680px] text-5xl lg:text-6xl">
           Desarrollo software e integro sistemas para <span class="hero-accent" data-text="entornos críticos.">entornos críticos.</span>
         </h2>
-        <p class="max-w-[680px] text-lg text-ink-muted">{summary}</p>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href={email} class="btn btn-dune">
-            Contactar por correo
-            <Icon name="arrow-right" class="size-4" />
-          </a>
-          <a href={personalInfo.cv} download class="btn btn-glass">
-            <Icon name="download" class="size-4" />
-            Descargar CV
-          </a>
-        </div>
-
       </div>
 
       <aside
@@ -187,7 +175,7 @@ const personSchema = {
           <span class="monogram" aria-hidden="true">SS</span>
           <div class="flex min-w-0 flex-col gap-1">
             <p class="font-display text-2xl font-bold text-ink">{personalInfo.name}</p>
-            <p class="text-sm text-cyan">QA Automation y Programador</p>
+            <p class="text-sm text-cyan">{personalInfo.headline}</p>
           </div>
         </div>
         <dl class="id-facts">
