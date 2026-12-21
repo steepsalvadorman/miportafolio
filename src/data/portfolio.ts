@@ -39,7 +39,7 @@ export interface Interest {
 
 export const personalInfo = {
   name: 'Steep Salvador',
-  headline: 'Desarrollador full stack',
+  headline: 'Desarrollador backend',
   title: 'Ingeniero de Sistemas',
   phone: '(+51) 941 435 268',
   email: 'steepbsm@gmail.com',
@@ -49,7 +49,7 @@ export const personalInfo = {
 };
 
 export const summary =
-  'Backend con Spring Boot, pruebas con Playwright e integración de sistemas en minería y banca.';
+  'Java y Spring Boot, pruebas automatizadas con Playwright e integración de sistemas en minería y banca.';
 
 export const experience: Experience[] = [
   {

@@ -1,13 +1,24 @@
 ---
 import PixelTitle from './PixelTitle.astro';
-import { personalInfo } from '../data/portfolio';
+import Icon from './Icon.astro';
+import { personalInfo, summary } from '../data/portfolio';
 ---
 <section class="valley" aria-label="Entrada interactiva al portafolio">
   <header class="mast">
     <p>Portafolio <span>/</span> Ingeniería de software</p>
     <h1><PixelTitle text={personalInfo.name} /></h1>
     <div class="role">{personalInfo.headline}</div>
-    <p class="bio">Trabajo con Rust, disfruto de Linux y me gusta automatizar tareas. En mi tiempo libre investigo, aprendo ingeniería inversa y programo videojuegos.</p>
+    <p class="bio">{summary}</p>
+    <div class="actions">
+      <a href={`mailto:${personalInfo.email}`} class="btn btn-dune">
+        Contactar por correo
+        <Icon name="arrow-right" class="size-4" />
+      </a>
+      <a href={personalInfo.cv} download class="btn btn-glass">
+        <Icon name="download" class="size-4" />
+        Descargar CV
+      </a>
+    </div>
   </header>
   <div class="cartridge">
     <div class="terminal-bar">
@@ -44,6 +55,7 @@ import { personalInfo } from '../data/portfolio';
   .mast h1 { --pixel-size: clamp(4px,.8vw,10px) }
   .role { margin-top:.65rem; color:#f3dbc3; font-size:clamp(.95rem,2vw,1.25rem) }
   .mast .bio { max-width:68ch; margin:.55rem 0 0; font:normal 1rem/1.55 var(--font-sans); letter-spacing:normal; text-transform:none }
+  .actions { display:flex; flex-wrap:wrap; gap:.75rem 1rem; margin-top:1.1rem }
   .cartridge { border:2px solid #83907c; background:#1a201d; box-shadow:5px 5px 0 #0d100e }
   .terminal-bar { display:flex; justify-content:space-between; align-items:center; gap:.6rem; padding:.65rem 1rem; color:#e4e7d4; font-size:.78rem; background:#1a201d; border-bottom:1px solid #617160 }
   .terminal-bar b,.signature { color:#b5d99c }
@@ -69,11 +81,13 @@ import { personalInfo } from '../data/portfolio';
     100% { opacity:0; visibility:hidden }
   }
   .screen { position:relative; overflow:hidden; height:clamp(16rem,32vw,27rem); border-bottom:3px solid #100e13; touch-action:pan-y }
+  /* La escena mide 3:1: con esa proporción se ve entera, con la cueva y su cartel. */
+  @media(min-width:42rem) { .screen { height:auto; aspect-ratio:3 } }
   .screen:focus-visible { outline-offset:-4px; outline-color:#ffda87 }
   .world { position:absolute; height:100%; aspect-ratio:3; min-width:100% }
   .world img { width:100%; height:100%; image-rendering:pixelated }
   .explorer { position:absolute; bottom:19.5%; left:12%; height:20%; width:auto; image-rendering:pixelated; filter:drop-shadow(-1px -1px 0 #fff4d1); transform:translateX(-50%) }
-  .cave { position:absolute; left:87%; bottom:43%; transform:translateX(-50%); background:#211b24; border:2px solid #fbd080; padding:.3rem .6rem; color:#ffe3a1; font-size:.75rem; text-transform:uppercase; font-weight:bold }
+  .cave { white-space:nowrap; position:absolute; left:87%; bottom:43%; transform:translateX(-50%); background:#211b24; border:2px solid #fbd080; padding:.3rem .6rem; color:#ffe3a1; font-size:.75rem; text-transform:uppercase; font-weight:bold }
   .console,.controls { display:flex; align-items:center; gap:.45rem }
   .console { flex-wrap:wrap; justify-content:space-between; background:#202722; padding:.65rem clamp(.55rem,2vw,1.4rem); box-shadow:inset 0 1px #576454 }
   .controls button,.skip { min-height:44px; padding:0 .8rem; font:700 .82rem 'Geist Mono',monospace; display:inline-flex; align-items:center; cursor:pointer }
