@@ -1,6 +1,13 @@
 @import 'tailwindcss';
 
 @font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Geist Mono';
   src: url('/fonts/geist-mono-latin.woff2') format('woff2');
   font-weight: 100 900;
@@ -8,7 +15,7 @@
 }
 
 @theme {
-  --font-sans: 'Segoe UI', Arial, sans-serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
   --font-display: 'Geist Mono', ui-monospace, monospace;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
 
@@ -344,9 +351,9 @@
   gap: 0.75rem;
   color: var(--color-mute);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1rem;
+  line-height: 1.25rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -373,8 +380,8 @@
   padding: 0.25rem 0.5rem;
   color: var(--color-paper);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 .chip-accent {
@@ -492,8 +499,8 @@
 .id-facts dt {
   color: var(--color-mute);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -661,8 +668,8 @@
   padding: 0 0.5rem;
   color: var(--color-yellow);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -674,8 +681,8 @@
   padding: 0 0.5rem;
   color: var(--color-mute);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
 }
 
 .level-tag-high {
@@ -837,7 +844,7 @@
   .contact-tile:hover,.archive-row:hover { background:#333d33; }
   footer { font-family:var(--font-mono); }
   @media(max-width:63.99rem) {
-    .task-tray .task-link { padding-inline:.35rem; font-size:.78rem; }
+    .taskbar .task-link { padding-inline:.25rem; }
   }
   @media(max-width:39.99rem) {
     .timeline { padding-left:1.6rem; }

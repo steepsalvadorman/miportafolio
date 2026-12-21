@@ -24,7 +24,7 @@ import { certificates } from '../data/certificates';
             <div class="flex min-w-0 flex-col gap-1">
               <h2 class="text-lg font-semibold text-ink">{cert.title}</h2>
               <p class="text-sm text-ink-muted">{cert.issuer}</p>
-              {cert.credentialId && <p class="break-all font-mono text-xs text-ink-muted">ID {cert.credentialId}</p>}
+              {cert.credentialId && <p class="break-all font-mono text-sm text-ink-muted">ID {cert.credentialId}</p>}
             </div>
             <div class="flex shrink-0 items-center gap-4">
               <p class="text-sm text-ink">

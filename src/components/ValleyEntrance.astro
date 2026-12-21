@@ -38,21 +38,21 @@ import { personalInfo } from '../data/portfolio';
 <style>
   .valley { align-self:center; width:100%; padding:clamp(1rem,4vh,3rem) 0 1.5rem; font-family:'Geist Mono',monospace; color:#ffedc9 }
   .mast { padding-bottom:clamp(1rem,2.6vw,2rem) }
-  .mast p,.help { font-size:.76rem; letter-spacing:.05em; color:#dfc5a1 }
+  .mast p,.help { font-size:.875rem; letter-spacing:.05em; color:#dfc5a1 }
   .mast p { margin-bottom:.9rem; text-transform:uppercase; font-weight:700 }
   .mast p span { color:#e48b54; margin:0 .5em }
   .mast h1 { --pixel-size: clamp(4px,.8vw,10px) }
   .role { margin-top:.65rem; color:#f3dbc3; font-size:clamp(.95rem,2vw,1.25rem) }
   .mast .bio { max-width:68ch; margin:.55rem 0 0; font:normal 1rem/1.55 var(--font-sans); letter-spacing:normal; text-transform:none }
   .cartridge { border:2px solid #83907c; background:#1a201d; box-shadow:5px 5px 0 #0d100e }
-  .terminal-bar { display:flex; justify-content:space-between; align-items:center; gap:.6rem; padding:.65rem 1rem; color:#e4e7d4; font-size:.78rem; background:#1a201d; border-bottom:1px solid #617160 }
+  .terminal-bar { display:flex; justify-content:space-between; align-items:center; gap:.6rem; padding:.65rem 1rem; color:#e4e7d4; font-size:.875rem; background:#1a201d; border-bottom:1px solid #617160 }
   .terminal-bar b,.signature { color:#b5d99c }
   .terminal-path { color:#aeb9ab }
   .signature { width:1.65rem }
   .signature :global(svg),.boot-logo :global(svg) { width:100%; color:inherit }
   .boot { position:absolute; inset:0; pointer-events:none; visibility:hidden; display:grid; place-items:center; background:repeating-linear-gradient(0deg,#18201d 0 2px,#1b231f 2px 4px) }
   .boot-logo { width:min(65%,31rem); color:#b5d99c }
-  .replay { margin-inline-start:auto; padding:.4rem; min-height:44px; color:#c7d7bd; cursor:pointer; font-size:.78rem }
+  .replay { margin-inline-start:auto; padding:.4rem; min-height:44px; color:#c7d7bd; cursor:pointer; font-size:.875rem }
   .replay:hover { text-decoration:underline }
   @media(prefers-reduced-motion:no-preference) {
     .boot { animation: boot-screen 2.2s both }
@@ -73,16 +73,17 @@ import { personalInfo } from '../data/portfolio';
   .world { position:absolute; height:100%; aspect-ratio:3; min-width:100% }
   .world img { width:100%; height:100%; image-rendering:pixelated }
   .explorer { position:absolute; bottom:19.5%; left:12%; height:20%; width:auto; image-rendering:pixelated; filter:drop-shadow(-1px -1px 0 #fff4d1); transform:translateX(-50%) }
-  .cave { position:absolute; left:87%; bottom:43%; transform:translateX(-50%); background:#211b24; border:2px solid #fbd080; padding:.3rem .6rem; color:#ffe3a1; font-size:.75rem; text-transform:uppercase; font-weight:bold }
+  .cave { position:absolute; left:87%; bottom:43%; transform:translateX(-50%); background:#211b24; border:2px solid #fbd080; padding:.3rem .6rem; color:#ffe3a1; font-size:.875rem; text-transform:uppercase; font-weight:bold }
   .console,.controls { display:flex; align-items:center; gap:.45rem }
   .console { flex-wrap:wrap; justify-content:space-between; background:#202722; padding:.65rem clamp(.55rem,2vw,1.4rem); box-shadow:inset 0 1px #576454 }
-  .controls button,.skip { min-height:44px; padding:0 .8rem; font:700 .82rem 'Geist Mono',monospace; display:inline-flex; align-items:center; cursor:pointer }
+  .controls button,.skip { min-height:44px; padding:0 .8rem; font:700 .875rem 'Geist Mono',monospace; display:inline-flex; align-items:center; cursor:pointer }
   .controls button { background:#40363a; border:2px solid; border-color:#8c7664 #18151a #18151a #8c7664; touch-action:none; user-select:none }
   .controls button:active { background:#615044 }
   .skip { color:#ffda87; gap:.7em }
   .skip:hover,.cave:hover { text-decoration:underline }
   .help { margin-top:1rem; line-height:1.65 }
-  @media(max-width:500px){.controls button,.skip{font-size:.73rem;padding:0 .55rem}.help{letter-spacing:0}}
+  @media(max-width:500px){.controls button,.skip{padding:0 .55rem}.help{letter-spacing:0}}
+  @media(max-width:380px){.console{padding-inline:.4rem}.controls{gap:.3rem}.controls button,.skip{padding:0 .4rem}.skip{gap:.4em}}
 </style>
 
 <script>
