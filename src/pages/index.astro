@@ -222,14 +222,15 @@ const personSchema = {
     </dl>
   </section>
 
-  <section id="proyectos" aria-labelledby="proyectos-titulo" class="flex flex-col gap-12">
+  <section id="proyectos" aria-labelledby="proyectos-titulo" class="flex flex-col gap-6 sm:gap-12">
     <SectionHeading
       id="proyectos-titulo"
       label="Proyectos"
       title="Código que puedes revisar"
       intro="Balanzas industriales, un bot en tiempo real y una arquitectura de microservicios. Debajo, visión por computadora, sistemas distribuidos y comunidad."
+      introFromSm
     />
-    <ul class="grid gap-6 lg:grid-cols-3">
+    <ul class="grid gap-4 sm:gap-6 lg:grid-cols-3">
       {
         featured.map((project) => (
           <li class="min-w-0">
@@ -245,12 +246,12 @@ const personSchema = {
         {
           moreProjects.map((project, index) => (
             <li class="archive-row">
-              <span class="font-mono text-xs text-ink-muted">{String(featured.length + index + 1).padStart(2, '0')}</span>
+              <span class="archive-number font-mono text-xs text-ink-muted">{String(featured.length + index + 1).padStart(2, '0')}</span>
               <div class="flex min-w-0 flex-col gap-1">
-                <h4 id={projectAnchor(project.id)} class="text-xl text-ink">{project.title}</h4>
+                <h4 id={projectAnchor(project.id)} class="text-lg text-ink sm:text-xl">{project.title}</h4>
                 <p class="text-sm text-ink-muted">{project.description}</p>
               </div>
-              <ul class="flex flex-wrap gap-2" aria-label={`Tecnologías de ${project.title}`}>
+              <ul class="chips-inline flex flex-wrap sm:gap-2" aria-label={`Tecnologías de ${project.title}`}>
                 {project.technologies.map((tech) => <li class="chip">{tech}</li>)}
               </ul>
               {project.githubUrl ? (
@@ -269,23 +270,24 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="aportaciones" aria-labelledby="aportaciones-titulo" class="flex flex-col gap-12">
+  <section id="aportaciones" aria-labelledby="aportaciones-titulo" class="flex flex-col gap-6 sm:gap-12">
     <SectionHeading
       id="aportaciones-titulo"
       label="Aportaciones"
       title="Dónde aporto en un equipo"
       intro="Cuatro frentes, cada uno con su evidencia en esta página."
+      introFromSm
     />
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="card-stack grid sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         contributions.map((item) => (
-          <li class="panel panel-hover flex flex-col gap-4 p-6">
-            <span class="icon-box">
+          <li class="contribution panel panel-hover grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 px-4 pt-3 pb-1 sm:flex sm:flex-col sm:items-stretch sm:gap-4 sm:p-6">
+            <span class="icon-box max-sm:row-span-2 max-sm:self-start">
               <Icon name={item.icon} class="size-6" />
             </span>
-            <h3 class="text-xl text-ink">{item.title}</h3>
-            <p class="text-base text-ink-muted">{item.description}</p>
-            <a href={item.href} class="card-link mt-auto">
+            <h3 class="text-base text-ink sm:text-xl">{item.title}</h3>
+            <p class="text-base text-ink-muted max-sm:hidden">{item.description}</p>
+            <a href={item.href} class="card-link col-start-2 mt-auto">
               {item.evidence}
               <Icon name="arrow-right" class="size-4" />
             </a>
@@ -295,12 +297,12 @@ const personSchema = {
     </ul>
   </section>
 
-  <section aria-label="Declaración de valor" class="flex flex-col gap-6 py-12" data-tagline>
+  <section aria-label="Declaración de valor" class="flex flex-col gap-3 sm:gap-6 sm:py-12" data-tagline>
     <p class="hud-label" aria-hidden="true">
       <span class="hud-rule"></span>
       Manifiesto
     </p>
-    <p class="max-w-4xl font-display text-4xl font-bold md:text-6xl">
+    <p class="max-w-4xl font-display text-xl font-bold sm:text-4xl md:text-6xl">
       {
         taglineLines.map((line) => (
           <span class:list={['block', line.accent && 'tagline-accent']}>
@@ -311,21 +313,21 @@ const personSchema = {
     </p>
   </section>
 
-  <section id="experiencia" aria-labelledby="experiencia-titulo" class="flex flex-col gap-12">
+  <section id="experiencia" aria-labelledby="experiencia-titulo" class="flex flex-col gap-6 sm:gap-12">
     <SectionHeading
       id="experiencia-titulo"
       label="Experiencia"
       title="De la banca a la mina"
       intro={`${experience.length} empresas desde ${firstYear}. Primero los logros, después la trayectoria completa.`}
+      introFromSm
     />
 
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="card-stack grid sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         achievements.map((achievement) => (
-          <li class="panel panel-hover flex flex-col gap-3 p-6">
-
-            <h3 class="text-xl text-ink">{achievement.title}</h3>
-            <p class="text-base text-ink-muted">{achievement.description}</p>
+          <li class="panel panel-hover flex flex-col gap-1 px-4 py-3 sm:gap-3 sm:p-6">
+            <h3 class="text-lg text-ink sm:text-xl">{achievement.title}</h3>
+            <p class="text-sm text-ink-muted sm:text-base">{achievement.description}</p>
           </li>
         ))
       }
@@ -336,22 +338,22 @@ const personSchema = {
         experience.map((job, index) => (
           <li class="timeline-item">
             <span class:list={['timeline-node', index === 0 && 'is-current']} aria-hidden="true" />
-            <div class="grid gap-4 md:grid-cols-12 md:gap-6">
-              <div class="flex flex-col gap-2 md:col-span-4">
+            <div class="grid gap-2 sm:gap-4 md:grid-cols-12 md:gap-6">
+              <div class="flex flex-col gap-1 sm:gap-2 md:col-span-4">
                 <p class="flex flex-wrap items-center gap-3 font-mono text-xs text-cyan">
                   {job.period}
                   {index === 0 && <span class="badge">Actual</span>}
                 </p>
-                <h3 class="text-2xl text-ink">{job.role.replace(/ ([·/])/g, ' $1')}</h3>
+                <h3 class="text-lg text-ink sm:text-2xl">{job.role.replace(/ ([·/])/g, ' $1')}</h3>
                 <p class="text-sm text-ink-muted">
                   {job.company}
                   {job.sector && <span class="text-cyan"> · {job.sector}</span>}
                 </p>
               </div>
-              <ul class="panel flex flex-col gap-3 p-6 md:col-span-8">
+              <ul class="job-duties panel flex flex-col gap-1 sm:gap-3 sm:p-6 md:col-span-8">
                 {job.responsibilities.map((item) => (
-                  <li class="flex gap-3 text-base text-ink-muted">
-                    <span aria-hidden="true" class="mt-2 size-2 shrink-0 bg-magenta" />
+                  <li class="flex gap-3 text-sm text-ink-muted sm:text-base">
+                    <span aria-hidden="true" class="mt-1.5 size-2 shrink-0 sm:mt-2 bg-magenta" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -365,26 +367,26 @@ const personSchema = {
 
   <SkillsPanel skills={skills} />
 
-  <section id="formacion" aria-labelledby="formacion-titulo" class="flex flex-col gap-12">
+  <section id="formacion" aria-labelledby="formacion-titulo" class="flex flex-col gap-6 sm:gap-12">
     <SectionHeading id="formacion-titulo" label="Formación" title="Universidad y cursos" />
-    <div class="grid gap-6 lg:grid-cols-12">
+    <div class="grid gap-4 sm:gap-6 lg:grid-cols-12">
       {
         education.map((edu) => (
-          <article class="panel panel-accent flex flex-col gap-4 p-6 lg:col-span-5">
+          <article class="panel panel-accent flex flex-col gap-2 p-4 sm:gap-4 sm:p-6 lg:col-span-5">
             <p class="hud-label">Universidad</p>
-            <h3 class="text-3xl text-ink">{edu.institution}</h3>
-            <p class="text-lg text-ink">{edu.degree}</p>
+            <h3 class="text-xl text-ink sm:text-3xl">{edu.institution}</h3>
+            <p class="text-base text-ink sm:text-lg">{edu.degree}</p>
             <p class="mt-auto font-mono text-xs text-ink-muted">{edu.location}</p>
           </article>
         ))
       }
-      <div class="panel flex flex-col gap-4 p-6 lg:col-span-7">
+      <div class="panel flex flex-col gap-3 p-4 sm:gap-4 sm:p-6 lg:col-span-7">
         <h3 class="text-xl text-ink">Cursos seleccionados</h3>
         <ul class="flex flex-col divide-y divide-line">
           {
             selectedCredentials.map((cert) => (
-              <li class="flex flex-col gap-1 py-3 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <span class="text-base text-ink">{cert.title}</span>
+              <li class="flex flex-col gap-1 py-2 first:pt-0 sm:py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <span class="text-sm text-ink sm:text-base">{cert.title}</span>
                 <span class="shrink-0 font-mono text-xs text-ink-muted">
                   {[cert.issuer, cert.date].filter(Boolean).join(' · ')}
                 </span>
@@ -400,14 +402,14 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="intereses" aria-labelledby="intereses-titulo" class="flex flex-col gap-12">
+  <section id="intereses" aria-labelledby="intereses-titulo" class="flex flex-col gap-6 sm:gap-12">
     <SectionHeading id="intereses-titulo" label="Intereses" title="Hacia dónde voy" />
-    <div class="grid gap-6 lg:grid-cols-12">
-      <div class="panel panel-accent flex flex-col gap-6 p-6 lg:col-span-5">
-        <p class="font-display text-3xl font-bold text-ink">{interestsSummary}</p>
+    <div class="grid gap-4 sm:gap-6 lg:grid-cols-12">
+      <div class="panel panel-accent flex flex-col gap-4 p-4 sm:gap-6 sm:p-6 lg:col-span-5">
+        <p class="text-base text-ink sm:font-display sm:text-3xl sm:font-bold">{interestsSummary}</p>
         <div class="mt-auto flex flex-col gap-3">
           <h3 class="hud-label">Temas para conversar</h3>
-          <ul class="flex flex-wrap gap-2">
+          <ul class="chips-inline flex flex-wrap sm:gap-2">
             {conversationTopics.map((topic) => <li class="chip chip-accent">{topic}</li>)}
           </ul>
         </div>
@@ -420,8 +422,8 @@ const personSchema = {
                 <Icon name={interestIcons[index % interestIcons.length]!} class="size-6" />
               </span>
               <div class="flex min-w-0 flex-col gap-1">
-                <h3 class="text-xl text-ink">{interest.title}</h3>
-                <p class="text-base text-ink-muted">{interest.description}</p>
+                <h3 class="text-base text-ink sm:text-xl">{interest.title}</h3>
+                <p class="text-sm text-ink-muted sm:text-base">{interest.description}</p>
               </div>
             </li>
           ))
@@ -430,17 +432,17 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="preguntas" aria-labelledby="preguntas-titulo" class="flex flex-col gap-12">
+  <section id="preguntas" aria-labelledby="preguntas-titulo" class="flex flex-col gap-6 sm:gap-12">
     <SectionHeading id="preguntas-titulo" label="Preguntas" title="Preguntas frecuentes" />
     <div class="flex flex-col gap-3">
       {
         faqs.map((faq) => (
           <details class="faq-item">
             <summary>
-              <h3 class="text-xl">{faq.question}</h3>
+              <h3 class="text-base sm:text-xl">{faq.question}</h3>
               <Icon name="plus" class="faq-icon size-5 shrink-0" />
             </summary>
-            <p class="px-6 pb-6 text-base text-ink-muted">{faq.answer}</p>
+            <p class="px-4 pb-4 text-base text-ink-muted sm:px-6 sm:pb-6">{faq.answer}</p>
           </details>
         ))
       }
@@ -448,12 +450,12 @@ const personSchema = {
   </section>
 
   <section id="contacto" aria-labelledby="contacto-titulo" class="cta-panel hud-frame">
-    <div class="flex flex-col gap-6 lg:col-span-7">
+    <div class="flex flex-col gap-4 sm:gap-6 lg:col-span-7">
       <p><PixelTitle text="Contacto" /></p>
-      <h2 id="contacto-titulo" class="max-w-[680px] text-4xl text-ink md:text-5xl">
+      <h2 id="contacto-titulo" class="max-w-[680px] text-2xl text-ink sm:text-4xl md:text-5xl">
         ¿Tienes un sistema que construir, probar o integrar?
       </h2>
-      <p class="max-w-[680px] text-lg text-ink-muted">Cuéntame el contexto por correo y lo revisamos juntos.</p>
+      <p class="max-w-[680px] text-base text-ink-muted sm:text-lg">Cuéntame el contexto por correo y lo revisamos juntos.</p>
       <div class="flex flex-wrap items-center gap-4">
         <a href={email} class="btn btn-dune">
           Contactar por correo
@@ -466,7 +468,7 @@ const personSchema = {
       </div>
       <p class="font-mono text-xs text-ink-muted" data-copy-status aria-live="polite">{personalInfo.email}</p>
     </div>
-    <ul class="flex flex-col gap-3 lg:col-span-5">
+    <ul class="grid gap-2 min-[22.5rem]:max-sm:grid-cols-2 sm:gap-3 lg:col-span-5">
       {
         contactLinks.map((link) => (
           <li>
@@ -478,7 +480,7 @@ const personSchema = {
             >
               <span class="flex min-w-0 flex-col gap-1">
                 <span class="hud-label">{link.label}</span>
-                <span class="truncate text-base text-ink">{link.value}</span>
+                <span class="truncate text-sm text-ink sm:text-base">{link.value}</span>
               </span>
               <Icon name={link.download ? 'download' : 'arrow-up-right'} class="contact-arrow size-5 shrink-0" />
               {link.external && <span class="sr-only"> (se abre en una pestaña nueva)</span>}
