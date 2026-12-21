@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "miportafolio",
+  "compatibility_date": "2026-12-17",
+  // Sitio estático: Cloudflare publica la salida de `npm run build`, sin código de Worker.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
