@@ -181,7 +181,7 @@ const personSchema = {
       >
         <div class="flex items-center justify-between gap-4">
           <h2 id="perfil-titulo" class="hud-label">Perfil</h2>
-          <p class="font-mono text-xs text-ink-muted">@{personalInfo.github.split('/')[1]}</p>
+          <p class="font-mono text-sm text-ink-muted">@{personalInfo.github.split('/')[1]}</p>
         </div>
         <div class="flex items-center gap-4">
           <span class="monogram" aria-hidden="true">SS</span>
@@ -203,7 +203,7 @@ const personSchema = {
         <ul class="flex flex-wrap gap-2" aria-label="Stack principal">
           {profileStack.map((tech) => <li class="chip chip-accent">{tech}</li>)}
         </ul>
-        <p class="flex items-center gap-3 font-mono text-xs text-ink-muted">
+        <p class="flex items-center gap-3 font-mono text-sm text-ink-muted">
           <span class="hud-dot" aria-hidden="true"></span>
           Rol actual desde {currentSince}
         </p>
@@ -245,7 +245,7 @@ const personSchema = {
         {
           moreProjects.map((project, index) => (
             <li class="archive-row">
-              <span class="font-mono text-xs text-ink-muted">{String(featured.length + index + 1).padStart(2, '0')}</span>
+              <span class="font-mono text-sm text-ink-muted">{String(featured.length + index + 1).padStart(2, '0')}</span>
               <div class="flex min-w-0 flex-col gap-1">
                 <h4 id={projectAnchor(project.id)} class="text-xl text-ink">{project.title}</h4>
                 <p class="text-sm text-ink-muted">{project.description}</p>
@@ -260,7 +260,7 @@ const personSchema = {
                   <span class="sr-only"> de {project.title} (se abre en una pestaña nueva)</span>
                 </a>
               ) : (
-                <p class="font-mono text-xs text-ink-muted">Sin repositorio público</p>
+                <p class="font-mono text-sm text-ink-muted">Sin repositorio público</p>
               )}
             </li>
           ))
@@ -338,7 +338,7 @@ const personSchema = {
             <span class:list={['timeline-node', index === 0 && 'is-current']} aria-hidden="true" />
             <div class="grid gap-4 md:grid-cols-12 md:gap-6">
               <div class="flex flex-col gap-2 md:col-span-4">
-                <p class="flex flex-wrap items-center gap-3 font-mono text-xs text-cyan">
+                <p class="flex flex-wrap items-center gap-3 font-mono text-sm text-cyan">
                   {job.period}
                   {index === 0 && <span class="badge">Actual</span>}
                 </p>
@@ -374,7 +374,7 @@ const personSchema = {
             <p class="hud-label">Universidad</p>
             <h3 class="text-3xl text-ink">{edu.institution}</h3>
             <p class="text-lg text-ink">{edu.degree}</p>
-            <p class="mt-auto font-mono text-xs text-ink-muted">{edu.location}</p>
+            <p class="mt-auto font-mono text-sm text-ink-muted">{edu.location}</p>
           </article>
         ))
       }
@@ -385,7 +385,7 @@ const personSchema = {
             selectedCredentials.map((cert) => (
               <li class="flex flex-col gap-1 py-3 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                 <span class="text-base text-ink">{cert.title}</span>
-                <span class="shrink-0 font-mono text-xs text-ink-muted">
+                <span class="shrink-0 font-mono text-sm text-ink-muted">
                   {[cert.issuer, cert.date].filter(Boolean).join(' · ')}
                 </span>
               </li>
@@ -464,7 +464,7 @@ const personSchema = {
           <span data-copy-label>Copiar correo</span>
         </button>
       </div>
-      <p class="font-mono text-xs text-ink-muted" data-copy-status aria-live="polite">{personalInfo.email}</p>
+      <p class="font-mono text-sm text-ink-muted" data-copy-status aria-live="polite">{personalInfo.email}</p>
     </div>
     <ul class="flex flex-col gap-3 lg:col-span-5">
       {
