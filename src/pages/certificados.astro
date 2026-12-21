@@ -2,7 +2,12 @@
 import PixelTitle from '../components/PixelTitle.astro';
 import Layout from '../layouts/Layout.astro';
 import AeroWindow from '../components/AeroWindow.astro';
-import { certificates } from '../data/certificates';
+import { certificates, certificateTopics } from '../data/certificates';
+
+const groups = certificateTopics.map((topic) => ({
+  ...topic,
+  certificates: certificates.filter((cert) => cert.topic === topic.id),
+}));
 ---
 
 <Layout
@@ -17,34 +22,58 @@ import { certificates } from '../data/certificates';
       <h1 id="certificados-titulo" class="max-w-[680px] text-4xl text-ink md:text-5xl"><PixelTitle text="Cursos y certificados" /></h1>
       <p class="text-lg text-ink-muted">Un curso no es una certificación del fabricante.</p>
     </div>
-    <ul class="flex flex-col divide-y divide-line">
-      {
-        certificates.map((cert) => (
-          <li class="flex flex-col gap-2 py-4 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-            <div class="flex min-w-0 flex-col gap-1">
-              <h2 class="text-lg font-semibold text-ink">{cert.title}</h2>
-              <p class="text-sm text-ink-muted">{cert.issuer}</p>
-              {cert.credentialId && <p class="break-all font-mono text-xs text-ink-muted">ID {cert.credentialId}</p>}
-            </div>
-            <div class="flex shrink-0 items-center gap-4">
-              <p class="text-sm text-ink">
-                {cert.date}
-                {cert.expires && <span class="text-ink-muted"> · venció {cert.expires}</span>}
-              </p>
-              {cert.verifyUrl && (
-                <a
-                  href={cert.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-11 items-center text-sm"
-                >
-                  Verificar<span class="sr-only"> {cert.title} (se abre en una pestaña nueva)</span>
-                </a>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <nav aria-label="Temas de los certificados">
+      <ul class="flex flex-wrap gap-2">
+        {
+          groups.map((group) => (
+            <li>
+              <a href={`#${group.id}`} class="topic-link">
+                {group.title}
+                <span class="topic-count" aria-hidden="true">{group.certificates.length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    {
+      groups.map((group) => (
+        <section id={group.id} aria-labelledby={`${group.id}-titulo`} class="topic-group">
+          <header class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 lg:flex-col lg:justify-start lg:gap-1">
+            <h2 id={`${group.id}-titulo`} class="text-xl text-yellow">{group.title}</h2>
+            <p class="shrink-0 font-mono text-xs text-ink-muted">
+              {group.certificates.length} {group.certificates.length === 1 ? 'registro' : 'registros'}
+            </p>
+          </header>
+          <ul class="flex min-w-0 flex-col divide-y divide-line">
+            {group.certificates.map((cert) => (
+              <li class="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <div class="flex min-w-0 flex-col gap-1">
+                  <h3 class="text-base font-semibold text-ink sm:text-lg">{cert.title}</h3>
+                  <p class="text-sm text-ink-muted">{cert.issuer}</p>
+                  {cert.credentialId && <p class="break-all font-mono text-xs text-ink-muted">ID {cert.credentialId}</p>}
+                </div>
+                <div class="flex shrink-0 items-center gap-4 sm:flex-row-reverse">
+                  <p class="text-sm text-ink sm:min-w-16 sm:text-right">
+                    {cert.date}
+                    {cert.expires && <span class="text-ink-muted"> · venció {cert.expires}</span>}
+                  </p>
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center text-sm sm:-my-3"
+                    >
+                      Verificar<span class="sr-only"> {cert.title} (se abre en una pestaña nueva)</span>
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </AeroWindow>
 </Layout>

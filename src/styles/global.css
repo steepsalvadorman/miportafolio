@@ -827,6 +827,33 @@
   .aero-caption::after { content:none }
   .aero-caption-text { color:#ffda87; text-shadow:2px 2px #241622 }
   .cta-panel { border-top:4px solid #d5a46e; }
+  .aero-body a.topic-link {
+    display:inline-flex;
+    min-height:2.75rem;
+    align-items:center;
+    gap:.6rem;
+    padding:.25rem .75rem;
+    border:2px solid;
+    border-color:#687561 #424a41 #424a41 #687561;
+    background:#1d231e;
+    color:var(--color-paper);
+    font-family:var(--font-mono);
+    font-size:.8125rem;
+    text-decoration:none;
+  }
+  .aero-body a.topic-link:hover { background:#333d33; color:var(--color-yellow); }
+  .topic-count { color:var(--color-yellow); }
+  .topic-group {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:1.25rem;
+    padding-top:1.5rem;
+    border-top:3px solid var(--color-line);
+    scroll-margin-top:1rem;
+  }
+  @media(min-width:64rem) {
+    .topic-group { grid-template-columns:15rem minmax(0,1fr); gap:2rem; }
+  }
   [data-tagline] {
     padding:clamp(1.5rem,5vw,4rem);
     border-inline-start:5px solid var(--color-yellow);
