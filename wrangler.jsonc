@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "miportafolio",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  // Sitio estático: se publica la salida de `npm run build`, sin código de Worker.
+  // Sin este archivo, wrangler intenta autoconfigurar Astro y el despliegue falla.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  // Necesario para las vistas previas de las ramas (`wrangler preview`).
+  "previews": {}
+}
