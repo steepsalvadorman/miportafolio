@@ -40,8 +40,8 @@ const anchorFor = (title: string) => {
 
 const currentJob = experience[0];
 const firstJob = experience[experience.length - 1];
-const university = education[0];
 const currentSince = currentJob?.period.split('–')[0]?.trim();
+const university = education[0];
 const firstYear = firstJob?.period.match(/\d{4}/)?.[0];
 
 const credentialTitles = [
@@ -56,7 +56,7 @@ const clouds = ['Azure', 'AWS', 'OCI'];
 
 const profileFacts = [
   { label: 'Empresa', value: currentJob?.company },
-  { label: 'Sectores', value: 'Minería, consultoría minera y de TI' },
+  { label: 'Sectores', value: 'Automotriz, minería y consultoría' },
   { label: 'Formación', value: university?.institution },
   { label: 'Inglés', value: 'Avanzado' },
 ];
@@ -64,7 +64,7 @@ const profileFacts = [
 const profileStack = ['Spring Boot', 'TypeScript', 'Playwright', 'Rust'];
 
 const stats = [
-  { value: String(experience.length), label: 'empresas en minería y consultoría', tone: 'text-cyan' },
+  { value: String(experience.length), label: 'empresas en automotriz, minería y consultoría', tone: 'text-cyan' },
   { value: String(certificates.length), label: 'cursos y certificaciones', tone: 'text-yellow' },
   { value: String(clouds.length), label: `nubes con formación: ${clouds.join(', ').replace(/, ([^,]+)$/, ' y $1')}`, tone: 'text-magenta' },
   { value: firstYear ?? '', label: 'primer rol backend, en NTT DATA', tone: 'text-ink' },
@@ -83,7 +83,7 @@ const contributions: { icon: IconName; title: string; description: string; href:
     title: 'Calidad en cada entrega',
     description: 'Framework de pruebas end to end montado desde cero y conectado al pipeline de CI/CD.',
     href: '#experiencia',
-    evidence: `Rol en ${currentJob?.company}`,
+    evidence: 'Rol en HR Ingenieros Asociados',
   },
   {
     icon: 'cpu',
@@ -95,9 +95,9 @@ const contributions: { icon: IconName; title: string; description: string; href:
   {
     icon: 'users',
     title: 'Criterio técnico en equipo',
-    description: 'Planificación, reparto de tareas y decisiones de arquitectura en el equipo actual.',
+    description: 'Planificación, reparto de tareas y decisiones de arquitectura en un equipo de desarrollo.',
     href: '#experiencia',
-    evidence: 'Liderazgo en el rol actual',
+    evidence: 'Liderazgo en HR Ingenieros Asociados',
   },
 ];
 
@@ -111,7 +111,7 @@ const taglineLines = [
 const faqs = [
   {
     question: '¿En qué áreas se concentra tu experiencia?',
-    answer: `Backend con Spring Boot, automatización de pruebas con Playwright e integración de sistemas industriales. Hoy trabajo como QA Automation y programador en ${currentJob?.company}.`,
+    answer: `Backend con Spring Boot, automatización de pruebas con Playwright e integración de sistemas industriales. Hoy integro interfaces de SAP con los sistemas de Mitsui Automotriz, como ${currentJob?.role}.`,
   },
   {
     question: '¿Dónde puedo revisar tu código?',
@@ -120,7 +120,7 @@ const faqs = [
   {
     question: '¿En qué sectores has trabajado?',
     answer:
-      'Minería con Marcobre y Condestable, consultoría minera con HR Ingenieros Asociados y consultoría de TI con NTT DATA, donde trabajé para el BCP. También desarrollé una app Android en R&B S.A.C.',
+      'Automotriz con Mitsui Automotriz, minería con Marcobre y Condestable, consultoría minera con HR Ingenieros Asociados y consultoría de TI con NTT DATA, donde trabajé para el BCP. También desarrollé una app Android en R&B S.A.C.',
   },
   {
     question: '¿Cómo puedo contactarte?',
@@ -187,7 +187,7 @@ const personSchema = {
           <span class="monogram" aria-hidden="true">SS</span>
           <div class="flex min-w-0 flex-col gap-1">
             <p class="font-display text-2xl font-bold text-ink">{personalInfo.name}</p>
-            <p class="text-sm text-cyan">QA Automation y Programador</p>
+            <p class="text-sm text-cyan">{currentJob?.role}</p>
           </div>
         </div>
         <dl class="id-facts">

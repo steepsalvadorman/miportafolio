@@ -45,7 +45,7 @@ export const personalInfo = {
   email: 'steepbsm@gmail.com',
   linkedin: 'linkedin.com/in/steepsalvador',
   github: 'github.com/steepsalvadorman',
-  cv: '/cv/Steep-Salvador-CV.pdf?v=6',
+  cv: '/cv/Steep-Salvador-CV.pdf?v=7',
 };
 
 export const summary =
@@ -53,13 +53,24 @@ export const summary =
 
 export const experience: Experience[] = [
   {
+    company: 'Mitsui Automotriz S.A.',
+    sector: 'Automotriz',
+    role: 'Interface Developer Analyst',
+    period: '12/2026 – actualidad',
+    responsibilities: [
+      'Integro interfaces de SAP R/3 y S/4HANA con los sistemas de la empresa.',
+      'Trabajo con SAP BTP, SAP CPI, Salesforce, Azure y AWS.',
+      'Formo parte del área de estrategia digital.',
+    ],
+  },
+  {
     company: 'HR Ingenieros Asociados',
     sector: 'Consultoría minera',
     role: 'QA Automation Engineer / Programador',
-    period: '06/2026 – actualidad',
+    period: '06/2026 – 12/2026',
     responsibilities: [
       'Pruebas automatizadas con Playwright, Java y TypeScript.',
-      'Lidero al equipo: planificación, tareas y arquitectura.',
+      'Lideré al equipo: planificación, tareas y arquitectura.',
       'QA dentro del ciclo de CI/CD.',
     ],
   },
@@ -193,7 +204,8 @@ export const skills: SkillCategory[] = [
     category: 'Arquitectura',
     skills: ['Microservice Architecture', 'Layered Architecture', 'APIs REST', 'Clean Architecture'],
   },
-  { category: 'Cloud & DevOps', skills: ['Docker', 'Kubernetes', 'Azure', 'OCI', 'CI/CD'] },
+  { category: 'Integración', skills: ['SAP R/3', 'SAP S/4HANA', 'SAP BTP', 'SAP CPI', 'Salesforce'] },
+  { category: 'Cloud & DevOps', skills: ['Docker', 'Kubernetes', 'Azure', 'AWS', 'OCI', 'CI/CD'] },
   { category: 'Bases de datos', skills: ['PostgreSQL', 'MySQL', 'Oracle', 'MongoDB'] },
   {
     category: 'Otros',
