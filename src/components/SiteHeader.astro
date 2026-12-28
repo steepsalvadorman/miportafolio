@@ -23,7 +23,7 @@ const external = [
 ---
 
 <header class="site-header">
-  <div class="wrap">
+  <div class="bar">
     <a href="/" aria-current={current === 'inicio' ? 'page' : undefined} class="brand">{personalInfo.name}</a>
 
     <nav aria-label="Principal" class="site-nav">
@@ -48,15 +48,15 @@ const external = [
       aria-label="Abrir menú"
       class="menu-button"
     >
-      Menú
+      <span aria-hidden="true"></span>
     </button>
   </div>
 
   <div id="menu-inicio" data-menu role="dialog" aria-modal="true" aria-label="Menú" hidden class="menu">
     <ul class="wrap">
       {
-        links.map((link) => (
-          <li>
+        links.map((link, index) => (
+          <li style={`--i:${index}`}>
             <a href={link.href} data-menu-link aria-current={link.active ? 'page' : undefined}>
               {link.label}
             </a>
@@ -65,7 +65,7 @@ const external = [
       }
       {
         external.map((link) => (
-          <li class="menu-minor">
+          <li class="menu-minor" style={`--i:${links.length}`}>
             <a href={link.href} data-menu-link target="_blank" rel="noopener noreferrer">
               {link.label}
               <span class="sr-only"> (se abre en una pestaña nueva)</span>

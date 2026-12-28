@@ -1,13 +1,16 @@
 ---
+import Landscape from '../components/Landscape.astro';
 import Layout from '../layouts/Layout.astro';
+import Truck from '../components/Truck.astro';
 ---
 
 <Layout title="Página no encontrada | Steep Salvador" description="La página solicitada no existe." noindex>
-  <section class="band-deep page-head page-head-tall" aria-labelledby="error-titulo">
+  <section class="page-head page-head-tall" aria-labelledby="error-titulo">
     <div class="wrap">
       <h1 id="error-titulo">Esta página no existe</h1>
       <p class="lead">Puede que el enlace haya cambiado. Desde el inicio llegas a los proyectos, la experiencia y el contacto.</p>
       <div class="actions"><a href="/" class="btn btn-solid">Volver al inicio</a></div>
     </div>
+    <div class="scene scene-short"><Landscape><Truck x={760} y={500} /></Landscape></div>
   </section>
 </Layout>

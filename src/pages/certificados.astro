@@ -1,4 +1,5 @@
 ---
+import Landscape from '../components/Landscape.astro';
 import Layout from '../layouts/Layout.astro';
 import { certificates, certificateTopics } from '../data/certificates';
 
@@ -13,7 +14,7 @@ const groups = certificateTopics.map((topic) => ({
   description="Cursos y certificaciones de Steep Salvador, con emisor, fecha e ID de credencial."
   current="certificados"
 >
-  <section class="band-deep page-head" aria-labelledby="certificados-titulo">
+  <section class="page-head" aria-labelledby="certificados-titulo">
     <div class="wrap">
       <h1 id="certificados-titulo">Cursos y certificados</h1>
       <p class="lead">{certificates.length} registros en {groups.length} temas. Un curso no es una certificación del fabricante.</p>
@@ -31,6 +32,7 @@ const groups = certificateTopics.map((topic) => ({
         </ul>
       </nav>
     </div>
+    <div class="scene scene-short"><Landscape /></div>
   </section>
 
   <div class="wrap topic-groups">

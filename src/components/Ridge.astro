@@ -1,0 +1,12 @@
+---
+/** Borde escalonado entre dos secciones. `color` es el de la sección que empieza. */
+interface Props {
+  color: string;
+}
+
+const { color } = Astro.props;
+---
+
+<svg class="ridge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+  <path fill={color} d="M0 64V40H150L170 20H420L440 0H700L720 22H930L950 42H1130L1150 14H1440V64Z"></path>
+</svg>

@@ -4,17 +4,20 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SkillsPanel from '../components/SkillsPanel.astro';
-import Trace from '../components/Trace.astro';
+import Landscape from '../components/Landscape.astro';
+import Ridge from '../components/Ridge.astro';
+import Truck from '../components/Truck.astro';
+import WeighScene from '../components/WeighScene.astro';
 import {
   achievements,
   education,
   experience,
-  integrations,
   interests,
   personalInfo,
   projects,
   skills,
   summary,
+  tagline,
 } from '../data/portfolio';
 import { certificates } from '../data/certificates';
 
@@ -30,7 +33,6 @@ const featured = projects
 const moreProjects = projects.filter((project) => !project.featured);
 const projectAnchor = (id: number) => `proyecto-${id}`;
 
-const currentJob = experience[0];
 const university = education[0];
 
 const credentialTitles = [
@@ -66,44 +68,38 @@ const personSchema = {
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
 
-  <section id="portafolio" aria-labelledby="hero-titulo" class="band-deep hero">
-    <div class="wrap">
-      <div class="hero-text">
-        <h1 id="hero-titulo">{personalInfo.name}, {personalInfo.headline.toLowerCase()}</h1>
-        <p class="lead">{summary}</p>
-        <div class="actions">
-          <a href={email} class="btn btn-solid">Contactar por correo</a>
-          <a href={personalInfo.cv} download class="btn btn-line">
-            <Icon name="download" />
-            Descargar CV
-          </a>
-        </div>
-        <p class="now">
-          Ahora: {currentJob?.role} en {currentJob?.company}
-        </p>
-      </div>
-      <div class="hero-traces">
-        <h2>Sistemas que he conectado</h2>
-        <ul>
-          {integrations.map((integration, index) => <Trace integration={integration} step={index} />)}
-        </ul>
+  <section id="portafolio" aria-labelledby="hero-titulo" class="hero">
+    <div class="wrap hero-text">
+      <h1 id="hero-titulo">{personalInfo.name}, {personalInfo.headline.toLowerCase()}</h1>
+      <p class="lead">{summary}</p>
+      <div class="actions">
+        <a href={email} class="btn btn-solid">Contactar por correo</a>
+        <a href={personalInfo.cv} download class="btn btn-line">
+          <Icon name="download" />
+          Descargar CV
+        </a>
       </div>
     </div>
+    <WeighScene />
   </section>
 
-  <section id="experiencia" aria-labelledby="experiencia-titulo" class="band">
+  <section id="experiencia" aria-labelledby="experiencia-titulo" class="band band-deep">
     <div class="wrap split">
       <SectionHeading
         id="experiencia-titulo"
         title="Experiencia"
-        intro="Automotriz, minería, banca y consultoría."
+        intro="Automotriz, minería, banca y consultoría, unidas por la misma veta: hacer que los sistemas se entiendan."
       />
-      <ol class="jobs">
+      <ol class="vein">
         {
           experience.map((job) => (
-            <li>
-              <p class="period">{job.period}</p>
+            <li data-reveal>
+              <span class="vein-line" aria-hidden="true">
+                <i />
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 0V1L38 39V40" /></svg>
+              </span>
               <div>
+                <p class="period">{job.period}</p>
                 <h3>{job.role.replace(/ ([·/])/g, '\u00a0$1')}</h3>
                 <p class="company">
                   {job.company}
@@ -120,20 +116,24 @@ const personSchema = {
     </div>
   </section>
 
-  <section aria-labelledby="resultados-titulo" class="band band-tint">
+  <section aria-label="Resultados" class="band-copper">
+    <Ridge color="var(--color-copper)" />
     <div class="wrap">
-      <SectionHeading id="resultados-titulo" title="Resultados" />
-      <ul class="results">
+      <p class="tagline" data-tagline>
+        {tagline.split(' ').map((word) => <><span>{word}</span>{' '}</>)}
+      </p>
+      <ul class="results" data-reveal>
         {
           achievements.map((achievement) => (
             <li>
-              <h3>{achievement.title}</h3>
+              <h3>{achievement.figure ?? achievement.title}</h3>
               <p>{achievement.description}</p>
             </li>
           ))
         }
       </ul>
     </div>
+    <Ridge color="#fff" />
   </section>
 
   <section id="proyectos" aria-labelledby="proyectos-titulo" class="band">
@@ -145,9 +145,9 @@ const personSchema = {
       />
       <ul class="projects">
         {
-          featured.map((project) => (
-            <li>
-              <ProjectCard project={project} anchor={projectAnchor(project.id)} />
+          featured.map((project, index) => (
+            <li data-reveal>
+              <ProjectCard project={project} anchor={projectAnchor(project.id)} wide={index === 0} />
             </li>
           ))
         }
@@ -219,7 +219,7 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="contacto" aria-labelledby="contacto-titulo" class="band band-deep contact">
+  <section id="contacto" aria-labelledby="contacto-titulo" class="contact">
     <div class="wrap">
       <div>
         <h2 id="contacto-titulo">¿Tienes un sistema que construir, probar o integrar?</h2>
@@ -248,6 +248,11 @@ const personSchema = {
           ))
         }
       </dl>
+    </div>
+    <div class="scene scene-short">
+      <Landscape>
+        <Truck x={760} y={500} />
+      </Landscape>
     </div>
   </section>
 </Layout>

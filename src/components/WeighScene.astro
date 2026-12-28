@@ -1,0 +1,159 @@
+---
+import Landscape from './Landscape.astro';
+import Truck from './Truck.astro';
+
+const rows = [
+  { weight: '46,8 t', signature: '9f3c1a' },
+  { weight: '43,5 t', signature: '27be80' },
+];
+---
+
+<div class="scene" data-scene>
+  <Landscape>
+    <!-- Indicador de peso -->
+    <path d="M976 500V424" stroke="#10201c" stroke-width="8"></path>
+    <rect x="930" y="366" width="92" height="60" rx="6" fill="#10201c"></rect>
+    <rect x="938" y="374" width="76" height="44" rx="2" fill="#0b3d35"></rect>
+    <text x="976" y="403" class="scene-display" text-anchor="middle" data-weight>46,8 t</text>
+    <!-- Balanza -->
+    <path d="M640 500L676 486H934L970 500Z" fill="#fbe3d2"></path>
+    <path d="M676 486H934" stroke="#fff" stroke-width="4"></path>
+    <path d="M700 492H910" stroke="#dd834a" stroke-width="4" stroke-dasharray="14 10"></path>
+    <Truck x={696} y={486} />
+    <!-- Pistas de cobre -->
+    <g stroke="#dd834a" stroke-width="3">
+      <path d="M750 500V528L695 556V574" data-track="1"></path>
+      <path d="M735 610H790" data-track="2"></path>
+      <path d="M695 646V700M675 646V700M715 646V700" opacity="0.5"></path>
+    </g>
+    <circle cx="750" cy="505" r="6" fill="#dd834a"></circle>
+    <circle r="7" fill="#fff" opacity="0" data-pulse></circle>
+    <!-- Chip -->
+    <path d="M649 590H655M649 606H655M649 622H655" stroke="#f9c09a" stroke-width="5"></path>
+    <rect x="655" y="574" width="80" height="72" rx="6" fill="#10201c"></rect>
+    <rect x="655" y="574" width="80" height="72" rx="6" stroke="#dd834a" stroke-width="2" data-chip></rect>
+    <text x="695" y="606" class="scene-label" text-anchor="middle">Firma</text>
+    <text x="695" y="624" class="scene-label" text-anchor="middle">HMAC</text>
+    <!-- Hoja de cálculo -->
+    <rect x="790" y="548" width="220" height="116" rx="6" fill="#fff"></rect>
+    <path d="M790 554a6 6 0 0 1 6 -6H1004a6 6 0 0 1 6 6V576H790Z" fill="#cfe3d9"></path>
+    <path d="M790 620H1010M900 548V664" stroke="#cfe3d9" stroke-width="2"></path>
+    <g class="scene-cell">
+      <text x="804" y="567">Peso</text>
+      <text x="914" y="567">Firma</text>
+      {
+        rows.map((row, i) => (
+          <g data-row>
+            <text x="804" y={604 + i * 44}>{row.weight}</text>
+            <text x="914" y={604 + i * 44}>{row.signature}</text>
+          </g>
+        ))
+      }
+    </g>
+  </Landscape>
+
+  <div class="wrap scene-note">
+    <p>Una simulación de WeighFlow IoT: la balanza envía el peso, el programa lo firma y la lectura aparece en la hoja.</p>
+    <button type="button" class="btn btn-line js-only" data-weigh>Pesar otro volquete</button>
+    <p class="sr-only" role="status" data-weigh-status></p>
+  </div>
+</div>
+
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-scene]');
+  const button = scene?.querySelector<HTMLButtonElement>('[data-weigh]');
+
+  if (scene && button) {
+    const pick = <T extends Element>(selector: string) => scene.querySelector<T>(selector)!;
+    const truck = pick<SVGGElement>('[data-truck]');
+    const wheels = Array.from(scene.querySelectorAll<SVGGElement>('[data-wheel]'));
+    const display = pick<SVGTextElement>('[data-weight]');
+    const pulse = pick<SVGCircleElement>('[data-pulse]');
+    const chip = pick<SVGRectElement>('[data-chip]');
+    const status = pick<HTMLElement>('[data-weigh-status]');
+    const rows = Array.from(scene.querySelectorAll<SVGGElement>('[data-row]'));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const curve = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const format = (value: number) =>
+      `${value.toLocaleString('es-PE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace('.', ',')} t`;
+
+    /** Firma real de la lectura, con una clave que solo existe en esta visita. */
+    const key = window.crypto?.subtle?.generateKey({ name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const sign = async (text: string) => {
+      if (!key) return 'local';
+      const bytes = new Uint8Array(await crypto.subtle.sign('HMAC', await key, new TextEncoder().encode(text)));
+      return Array.from(bytes.slice(0, 3), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    };
+
+    const tween = (duration: number, step: (progress: number) => void) =>
+      new Promise<void>((resolve) => {
+        const start = performance.now();
+        const frame = (now: number) => {
+          const progress = Math.min(1, Math.max(0, (now - start) / duration));
+          step(progress);
+          if (progress < 1) requestAnimationFrame(frame);
+          else resolve();
+        };
+        requestAnimationFrame(frame);
+      });
+
+    const drive = async (from: number, to: number, easing: string) => {
+      const options = { duration: 1700, easing, fill: 'forwards' as const };
+      const turn = ((to - from) / 34) * (180 / Math.PI);
+      wheels.forEach((wheel) =>
+        wheel.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${turn}deg)` }], options),
+      );
+      await truck.animate(
+        [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
+        options,
+      ).finished;
+    };
+
+    const send = async (track: string) => {
+      const path = pick<SVGPathElement>(`[data-track="${track}"]`);
+      const length = path.getTotalLength();
+      pulse.setAttribute('opacity', '1');
+      await tween(550, (progress) => {
+        const point = path.getPointAtLength(length * progress);
+        pulse.setAttribute('transform', `translate(${point.x} ${point.y})`);
+      });
+      pulse.setAttribute('opacity', '0');
+    };
+
+    const record = (weight: string, signature: string) => {
+      const [latest, previous] = rows.map((row) => row.querySelectorAll('text'));
+      previous!.forEach((cell, i) => (cell.textContent = latest![i]!.textContent));
+      latest![0]!.textContent = weight;
+      latest![1]!.textContent = signature;
+    };
+
+    const weigh = async (leaveFirst: boolean) => {
+      button.disabled = true;
+      const value = 38 + Math.random() * 14;
+      const weight = format(value);
+      const signature = await sign(weight);
+
+      if (still.matches) {
+        display.textContent = weight;
+        record(weight, signature);
+      } else {
+        if (leaveFirst) await drive(0, 1250, 'cubic-bezier(0.64, 0, 0.78, 0)');
+        display.textContent = format(0);
+        await drive(-1300, 0, curve);
+        await tween(700, (progress) => {
+          display.textContent = format(value * (1 - (1 - progress) ** 3));
+        });
+        await send('1');
+        chip.animate([{ opacity: 1 }, { opacity: 0.2 }, { opacity: 1 }], { duration: 400, easing: curve });
+        await send('2');
+        record(weight, signature);
+        rows[0]!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: curve });
+      }
+      if (leaveFirst) status.textContent = `Lectura de ${weight} firmada y escrita en la hoja.`;
+      button.disabled = false;
+    };
+
+    button.addEventListener('click', () => void weigh(true));
+    if (!still.matches) void weigh(false);
+  }
+</script>
