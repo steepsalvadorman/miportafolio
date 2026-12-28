@@ -5,8 +5,8 @@ Bienvenido a mi espacio profesional. Soy un Ingeniero de Sistemas enfocado en la
 ## 🛠️ Stack Tecnológico
 
 - **Core:** Astro & TypeScript
-- **Styling:** Tailwind CSS v4 (estilo pop/manga: azul eléctrico, rojo, amarillo y degradado a lavanda)
-- **Tipografía:** Geist y Geist Mono, más un subconjunto de Dela Gothic One solo para el kana decorativo; todas servidas localmente desde `public/fonts/` (SIL OFL 1.1, licencias incluidas)
+- **Styling:** Tailwind CSS v4 y estilos propios en `src/styles/global.css` (blanco, verde malaquita y cobre)
+- **Tipografía:** Geist, servida localmente desde `public/fonts/` (SIL OFL 1.1, licencia incluida)
 - **Backend:** Spring Boot & Rust
 - **Cloud/DevOps:** Docker, Azure & AWS
 
@@ -24,10 +24,10 @@ npm run preview  # Preview del build
 - `src/pages/`: inicio (`index.astro`), `certificados.astro` y `404.astro`.
 - `src/data/`: contenido del portafolio y del catálogo de certificados.
 - `src/layouts/Layout.astro`: metadatos, salto al contenido y mejoras progresivas.
-- `src/components/`: cabecera, pie de página, panel de tecnologías, `MangaPanel` (ilustraciones SVG originales) y `BurstPanel` (ráfaga animada con pausa).
+- `src/components/`: cabecera, pie de página, proyectos, tecnologías y `Trace`, la pista que une dos sistemas en la portada.
 
-El contenido se puede leer sin JavaScript; las animaciones respetan
-`prefers-reduced-motion` y la ráfaga se puede pausar. El rediseño sigue `PLAN-REDISENO.md`.
+El contenido se puede leer sin JavaScript y el desplazamiento suave respeta
+`prefers-reduced-motion`. `PLAN-REDISENO.md` describe un estilo anterior.
 
 ## Despliegue
 

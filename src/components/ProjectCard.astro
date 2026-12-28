@@ -8,44 +8,45 @@ interface Props {
 }
 
 const { project, anchor } = Astro.props;
-const illustrations: Record<string,string> = {
-  'WeighFlow IoT':'weighflow',
-  'DaiBot':'daibot',
-  'E-commerce en microservicios':'microservicios',
-};
-const illustration = illustrations[project.title];
+const flowLabels = ['Entrada', 'Proceso', 'Salida'];
 ---
 
-<article class="card">
-  {illustration && <img class="project-art" src={`/${illustration}.webp`} width="384" height="384" alt="" loading="lazy" />}
-  <div class="card-inner">
-
-    <h3 id={anchor} class="text-2xl text-ink">{project.title}</h3>
-    <p class="text-base text-ink-muted">{project.description}</p>
-    <ul class="flex flex-wrap gap-2" aria-label={`Tecnologías de ${project.title}`}>
-      {project.technologies.map((tech) => <li class="chip">{tech}</li>)}
-    </ul>
-    <div class="mt-auto flex flex-wrap gap-x-6 pt-2">
+<article class="project">
+  <div class="project-text">
+    <h3 id={anchor}>{project.title}</h3>
+    <p>{project.description}</p>
+    <p class="tech"><span class="sr-only">Tecnologías: </span>{project.technologies.join(', ')}</p>
+    <div class="project-links">
       {
-        project.githubUrl ? (
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="card-link">
+        project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="link">
             Ver código en GitHub
-            <Icon name="arrow-up-right" class="size-4" />
+            <Icon name="arrow-up-right" />
             <span class="sr-only"> de {project.title} (se abre en una pestaña nueva)</span>
           </a>
-        ) : (
-          <p class="inline-flex min-h-11 items-center font-mono text-xs text-ink-muted">Repositorio no publicado</p>
         )
       }
       {
         project.demoUrl && (
-          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="card-link">
+          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="link">
             Abrir la demo
-            <Icon name="arrow-up-right" class="size-4" />
+            <Icon name="arrow-up-right" />
             <span class="sr-only"> de {project.title} (se abre en una pestaña nueva)</span>
           </a>
         )
       }
     </div>
   </div>
+  {
+    project.flow && (
+      <dl class="flow">
+        {project.flow.map((step, index) => (
+          <div>
+            <dt>{flowLabels[index]}</dt>
+            <dd>{step}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
 </article>
