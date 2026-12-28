@@ -650,6 +650,8 @@
 
   .vein > li:nth-child(even) .vein-line {
     transform: translateX(2.25rem) scaleX(-1);
+    /* El centro del nodo: así el reflejo no acerca la línea al texto y las diagonales encajan. */
+    transform-origin: 0.625rem 0;
   }
 
   .vein > li:last-child .vein-line :is(i, svg) {
