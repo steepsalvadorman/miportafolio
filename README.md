@@ -5,7 +5,7 @@ Bienvenido a mi espacio profesional. Soy un Ingeniero de Sistemas enfocado en la
 ## 🛠️ Stack Tecnológico
 
 - **Core:** Astro & TypeScript
-- **Styling:** Tailwind CSS v4 y estilos propios en `src/styles/global.css` (blanco, verde malaquita y cobre)
+- **Styling:** Tailwind CSS v4 y estilos propios en `src/styles/global.css` (paisaje minero en verde malaquita y cobre)
 - **Tipografía:** Geist, servida localmente desde `public/fonts/` (SIL OFL 1.1, licencia incluida)
 - **Backend:** Spring Boot & Rust
 - **Cloud/DevOps:** Docker, Azure & AWS
@@ -24,9 +24,9 @@ npm run preview  # Preview del build
 - `src/pages/`: inicio (`index.astro`), `certificados.astro` y `404.astro`.
 - `src/data/`: contenido del portafolio y del catálogo de certificados.
 - `src/layouts/Layout.astro`: metadatos, salto al contenido y mejoras progresivas.
-- `src/components/`: cabecera, pie de página, proyectos, tecnologías y `Trace`, la pista que une dos sistemas en la portada.
+- `src/components/`: cabecera, pie de página, proyectos y tecnologías. `Landscape` y `Truck` dibujan la mina, y `WeighScene` anima el pesaje de la portada.
 
-El contenido se puede leer sin JavaScript y el desplazamiento suave respeta
+El contenido se puede leer sin JavaScript y las animaciones respetan
 `prefers-reduced-motion`. `PLAN-REDISENO.md` describe un estilo anterior.
 
 ## Despliegue

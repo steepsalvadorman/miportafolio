@@ -29,14 +29,10 @@ export interface Project {
   flow?: [string, string, string];
 }
 
-export interface Integration {
-  from: string;
-  to: string;
-  where: string;
-}
-
 export interface Achievement {
   title: string;
+  /** Cifra que se muestra en grande, cuando el logro la tiene. */
+  figure?: string;
   description: string;
 }
 
@@ -128,21 +124,16 @@ export const experience: Experience[] = [
   },
 ];
 
-export const integrations: Integration[] = [
-  { from: 'SAP R/3 y S/4HANA', to: 'Sistemas internos', where: 'Mitsui Automotriz' },
-  { from: 'Oracle Aconex', to: 'Power BI', where: 'Marcobre' },
-  { from: 'Balanzas de mina', to: 'Pesaje de volquetes', where: 'Condestable' },
-  { from: 'Puerto RS-232', to: 'Excel o SAP', where: 'WeighFlow IoT' },
-];
-
 export const achievements: Achievement[] = [
   {
     title: 'Banca BCP',
-    description: 'Herramientas internas que bajaron los tiempos de respuesta del equipo un 30%.',
+    figure: '30%',
+    description: 'Menos tiempo de respuesta del equipo con herramientas internas para el BCP.',
   },
   {
     title: 'Migración en dos semanas',
-    description: 'Dos plataformas de Laravel pasaron a Spring Boot y React.',
+    figure: '2 semanas',
+    description: 'Lo que tomó pasar dos plataformas de Laravel a Spring Boot y React.',
   },
   {
     title: 'Pesaje minero',
@@ -291,5 +282,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/steepsalvadorman/CodeCraftPeru',
   },
 ];
+
+export const tagline = 'Software conectado con la operación. Calidad integrada a cada entrega.';
 
 export const currentYear = new Date().getFullYear();

@@ -15,12 +15,12 @@ const ordered = [...skills].sort(
 ---
 
 <section id="tecnologias" aria-labelledby="tecnologias-titulo" class="band band-tint">
-  <div class="wrap split">
-    <SectionHeading id="tecnologias-titulo" title="Tecnologías" />
-    <dl class="skills">
+  <div class="wrap">
+    <SectionHeading id="tecnologias-titulo" title="Tecnologías" intro="Las piezas con las que armo cada sistema." />
+    <dl class="chips" data-reveal>
       {
         ordered.map((group) => (
-          <div>
+          <div class="chip">
             <dt>{group.category}</dt>
             <dd>{group.skills.join(', ')}</dd>
           </div>

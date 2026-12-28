@@ -8,7 +8,7 @@ interface Props {
 const { id, title, intro } = Astro.props;
 ---
 
-<header class="section-head">
+<header class="section-head" data-reveal>
   <h2 id={id}>{title}</h2>
   {intro && <p>{intro}</p>}
 </header>
