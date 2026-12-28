@@ -25,6 +25,14 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   featured?: boolean;
+  /** Recorrido de los datos: entrada, proceso y salida. Solo en los proyectos destacados. */
+  flow?: [string, string, string];
+}
+
+export interface Integration {
+  from: string;
+  to: string;
+  where: string;
 }
 
 export interface Achievement {
@@ -39,7 +47,7 @@ export interface Interest {
 
 export const personalInfo = {
   name: 'Steep Salvador',
-  headline: 'Desarrollador full stack',
+  headline: 'Desarrollador backend',
   title: 'Ingeniero de Sistemas',
   phone: '(+51) 941 435 268',
   email: 'steepbsm@gmail.com',
@@ -49,7 +57,7 @@ export const personalInfo = {
 };
 
 export const summary =
-  'Backend con Spring Boot, pruebas con Playwright e integración de sistemas en minería y banca.';
+  'Java y Spring Boot, pruebas automatizadas con Playwright e integración de sistemas en minería y banca.';
 
 export const experience: Experience[] = [
   {
@@ -120,6 +128,13 @@ export const experience: Experience[] = [
   },
 ];
 
+export const integrations: Integration[] = [
+  { from: 'SAP R/3 y S/4HANA', to: 'Sistemas internos', where: 'Mitsui Automotriz' },
+  { from: 'Oracle Aconex', to: 'Power BI', where: 'Marcobre' },
+  { from: 'Balanzas de mina', to: 'Pesaje de volquetes', where: 'Condestable' },
+  { from: 'Puerto RS-232', to: 'Excel o SAP', where: 'WeighFlow IoT' },
+];
+
 export const achievements: Achievement[] = [
   {
     title: 'Banca BCP',
@@ -138,9 +153,6 @@ export const achievements: Achievement[] = [
     description: 'Checklists de buques de ácido sulfúrico pasados a Power Apps.',
   },
 ];
-
-export const interestsSummary =
-  'Me gusta investigar cómo funcionan los sistemas, desde el kernel de Linux hasta las herramientas que conectan el software con dispositivos y datos científicos.';
 
 export const interests: Interest[] = [
   {
@@ -167,13 +179,6 @@ export const interests: Interest[] = [
     title: 'Investigación a largo plazo',
     description: 'Un posgrado en física aplicada y biología computacional, con interés en el diseño de proteínas asistido por deep learning.',
   },
-];
-
-export const conversationTopics = [
-  'Arquitectura backend',
-  'Sistemas industriales y de laboratorio',
-  'Programación de sistemas',
-  'Machine learning aplicado',
 ];
 
 export const education: Education[] = [
@@ -220,7 +225,12 @@ export const projects: Project[] = [
     title: 'WeighFlow IoT',
     featured: true,
     description:
-      'Lee balanzas industriales de cualquier marca por RS-232, muestra el peso en tiempo real, lo escribe como teclado en Excel o SAP y firma cada lectura con HMAC-SHA256.',
+      'Lleva el peso de balanzas industriales de cualquier marca a Excel o SAP, sin copiarlo a mano.',
+    flow: [
+      'Balanza industrial por RS-232',
+      'Peso en tiempo real, con cada lectura firmada con HMAC-SHA256',
+      'Excel o SAP, escrito como un teclado',
+    ],
     technologies: ['Rust', 'RS-232', 'HMAC-SHA256'],
     githubUrl: 'https://github.com/steepsalvadorman/MiningSmartScale',
   },
@@ -229,7 +239,12 @@ export const projects: Project[] = [
     title: 'DaiBot',
     featured: true,
     description:
-      'Bot multicanal para Kick: verifica la firma RSA de cada webhook, guarda el estado en PostgreSQL y controla la cola de video, el TTS y el overlay de OBS por Socket.IO.',
+      'Bot multicanal que atiende los eventos de Kick y controla la transmisión en vivo.',
+    flow: [
+      'Webhooks de Kick, con la firma RSA verificada',
+      'Servicio en Axum con el estado en PostgreSQL',
+      'Cola de video, TTS y overlay de OBS por Socket.IO',
+    ],
     technologies: ['Rust', 'Axum', 'PostgreSQL', 'Docker'],
     githubUrl: 'https://github.com/steepsalvadorman/DaiBotkick',
   },
@@ -238,7 +253,12 @@ export const projects: Project[] = [
     title: 'E-commerce en microservicios',
     featured: true,
     description:
-      'Gateway, Config Server y Eureka con Spring Cloud, seguridad con Keycloak y servicios de producto, pedido, inventario y notificación sobre MongoDB, MySQL y PostgreSQL.',
+      'Backend de comercio electrónico dividido en servicios que se descubren y configuran con Spring Cloud.',
+    flow: [
+      'Gateway con seguridad de Keycloak',
+      'Producto, pedido, inventario y notificación, con Config Server y Eureka',
+      'MongoDB, MySQL y PostgreSQL',
+    ],
     technologies: ['Java', 'Spring Cloud', 'Keycloak', 'Docker'],
     githubUrl: 'https://github.com/steepsalvadorman/microservices_java',
   },

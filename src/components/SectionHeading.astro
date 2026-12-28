@@ -1,17 +1,14 @@
 ---
-import PixelTitle from './PixelTitle.astro';
 interface Props {
   id: string;
-  label: string;
   title: string;
   intro?: string;
 }
 
-const { id, label, title, intro } = Astro.props;
+const { id, title, intro } = Astro.props;
 ---
 
-<header class="flex max-w-[680px] flex-col gap-4">
-  <h2 id={id}><PixelTitle text={label} /></h2>
-  <p class="text-2xl font-semibold text-ink">{title}</p>
-  {intro && <p class="text-lg text-ink-muted">{intro}</p>}
+<header class="section-head">
+  <h2 id={id}>{title}</h2>
+  {intro && <p>{intro}</p>}
 </header>

@@ -8,84 +8,55 @@ interface Props {
 const { current } = Astro.props;
 
 const links = [
-  { href: '/#portafolio', label: 'Perfil', active: false },
-  { href: '/#proyectos', label: 'Proyectos', active: false },
   { href: '/#experiencia', label: 'Experiencia', active: false },
+  { href: '/#proyectos', label: 'Proyectos', active: false },
+  { href: '/#tecnologias', label: 'Tecnologías', active: false },
   { href: '/certificados', label: 'Certificados', active: current === 'certificados' },
   { href: '/#contacto', label: 'Contacto', active: false },
 ];
 
-const tray = [
+const external = [
   { href: `https://${personalInfo.github}`, label: 'GitHub' },
   { href: `https://${personalInfo.linkedin}`, label: 'LinkedIn' },
-  { href: `mailto:${personalInfo.email}`, label: 'Correo' },
   { href: personalInfo.cv, label: 'CV' },
 ];
 ---
 
-<header class="taskbar">
-  <a href="/" aria-current={current === 'inicio' ? 'page' : undefined} class="task-start hidden md:inline-flex">SS</a>
-  <button
-    type="button"
-    data-menu-button
-    aria-expanded="false"
-    aria-controls="menu-inicio"
-    aria-label="Abrir menú"
-    class="task-start js-only md:hidden"
-  >
-    Menú
-  </button>
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" aria-current={current === 'inicio' ? 'page' : undefined} class="brand">{personalInfo.name}</a>
 
-  <nav aria-label="Principal" class="hidden min-w-0 md:block">
-    <ul class="flex items-center gap-1">
+    <nav aria-label="Principal" class="site-nav">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={link.active ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      data-menu-button
+      aria-expanded="false"
+      aria-controls="menu-inicio"
+      aria-label="Abrir menú"
+      class="menu-button"
+    >
+      Menú
+    </button>
+  </div>
+
+  <div id="menu-inicio" data-menu role="dialog" aria-modal="true" aria-label="Menú" hidden class="menu">
+    <ul class="wrap">
       {
         links.map((link) => (
           <li>
-            <a href={link.href} aria-current={link.active ? 'page' : undefined} class="task-link">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-
-  <div class="task-tray">
-    <ul class="hidden items-center sm:flex">
-      {
-        tray.map((link) => (
-          <li>
-            <a href={link.href} class="task-link" {...(link.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
-              {link.label}
-              {!link.href.startsWith('mailto:') && <span class="sr-only"> (se abre en una pestaña nueva)</span>}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-  </div>
-
-  <div
-    id="menu-inicio"
-    data-menu
-    role="dialog"
-    aria-modal="true"
-    aria-label="Menú inicio"
-    hidden
-    class="start-menu js-only"
-  >
-    <div class="border-b border-line px-3 py-4">
-      <p class="font-display text-2xl font-bold text-yellow">Steep Salvador</p>
-      <p class="text-sm text-ink-muted">Ingeniero de Sistemas</p>
-    </div>
-    <ul class="flex flex-col gap-1 p-2">
-      <li class="menu-item">
-        <a href="/" data-menu-link aria-current={current === 'inicio' ? 'page' : undefined}>Inicio</a>
-      </li>
-      {
-        links.map((link, index) => (
-          <li class="menu-item" style={`transition-delay: ${100 + index * 50}ms`}>
             <a href={link.href} data-menu-link aria-current={link.active ? 'page' : undefined}>
               {link.label}
             </a>
@@ -93,15 +64,11 @@ const tray = [
         ))
       }
       {
-        tray.map((link, index) => (
-          <li class="menu-item sm:hidden" style={`transition-delay: ${300 + index * 50}ms`}>
-            <a
-              href={link.href}
-              data-menu-link
-              {...(link.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-            >
+        external.map((link) => (
+          <li class="menu-minor">
+            <a href={link.href} data-menu-link target="_blank" rel="noopener noreferrer">
               {link.label}
-              {!link.href.startsWith('mailto:') && <span class="sr-only"> (se abre en una pestaña nueva)</span>}
+              <span class="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           </li>
         ))
@@ -109,18 +76,6 @@ const tray = [
     </ul>
   </div>
 </header>
-
-<ul class="no-js-only fixed top-12 left-0 right-0 z-30 flex flex-wrap gap-1 border-b border-line bg-void px-2 md:hidden">
-  {
-    links.map((link) => (
-      <li>
-        <a href={link.href} class="task-link" aria-current={link.active ? 'page' : undefined}>
-          {link.label}
-        </a>
-      </li>
-    ))
-  }
-</ul>
 
 <script>
   const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
@@ -183,7 +138,7 @@ const tray = [
       }
     });
 
-    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 56rem)').addEventListener('change', (event) => {
       if (event.matches && isOpen()) close(false);
     });
   }
