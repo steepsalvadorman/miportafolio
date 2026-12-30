@@ -8,18 +8,17 @@
     <meta name="description" content="Curriculum vitae de Steep Salvador: Ingeniero de Sistemas, backend Java, QA Automation e integración industrial." />
     <style>
       /*
-        Formato según las recomendaciones de MIT CAPD para currículos:
-        una página, fuente sobria de 10 a 12 pt, márgenes de 0,5 a 1 pulgada, una sola columna,
-        sin gráficos, iconos, imágenes, tablas ni cajas de texto, orden cronológico inverso y
-        viñetas de una o dos líneas que empiezan por un verbo de acción.
+        Formato según las plantillas de currículo de Harvard (Mignone Center for Career Success):
+        una columna en serif, nombre centrado, secciones con línea, organización y ciudad en la
+        primera línea, cargo y fechas en la segunda, orden cronológico inverso y viñetas que
+        empiezan por un verbo de acción. Hasta dos páginas, sin gráficos, tablas ni cajas de texto.
 
-        Para los filtros ATS: titular y perfil con las palabras clave del puesto, secciones con
-        nombres estándar, cargo | empresa | ciudad en una línea, fechas MM/AAAA, siglas
-        acompañadas de su forma larga y viñetas como texto (el marcador es un carácter, no un dibujo).
+        Para los filtros ATS: secciones con nombres estándar, fechas MM/AAAA, siglas acompañadas
+        de su forma larga y viñetas como texto (el marcador es un carácter, no un dibujo).
       */
       @page {
         size: A4;
-        margin: 10mm 12.7mm;
+        margin: 17mm 19mm;
       }
 
       * {
@@ -30,9 +29,11 @@
 
       body {
         color: #000;
-        font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
-        font-size: 10pt;
-        line-height: 1.08;
+        font-family: 'Times New Roman', Times, 'Liberation Serif', serif;
+        font-size: 11pt;
+        line-height: 1.2;
+        orphans: 2;
+        widows: 2;
       }
 
       a {
@@ -45,31 +46,25 @@
       }
 
       h1 {
-        font-size: 17pt;
-        line-height: 1.15;
-      }
-
-      .headline {
-        margin-top: 0.6mm;
-        font-weight: bold;
+        font-size: 18pt;
+        line-height: 1.2;
       }
 
       .contact {
-        margin-top: 0.6mm;
+        margin-top: 1mm;
         font-style: normal;
       }
 
       h2 {
-        margin: 1.8mm 0 0.8mm;
-        border-bottom: 0.3mm solid #000;
-        font-size: 10pt;
-        letter-spacing: 0.04em;
+        margin: 4.5mm 0 1.8mm;
+        border-bottom: 0.25mm solid #000;
+        font-size: 11.5pt;
         text-transform: uppercase;
         break-after: avoid;
       }
 
       .entry {
-        margin-top: 1mm;
+        margin-top: 3mm;
         break-inside: avoid;
       }
 
@@ -89,17 +84,18 @@
       }
 
       ul {
-        margin-top: 0.4mm;
-        padding-left: 3.5mm;
-        list-style: '• ';
+        margin-top: 0.8mm;
+        padding-left: 5mm;
+        list-style: '•  ';
       }
 
       li {
-        padding-left: 0.5mm;
+        margin-top: 0.4mm;
       }
 
       p.item {
-        margin-top: 0.5mm;
+        margin-top: 1.2mm;
+        break-inside: avoid;
       }
 
       h2 + p.item {
@@ -110,9 +106,8 @@
   <body>
     <header>
       <h1>Steep Bratzon Salvador Mancisidor</h1>
-      <p class="headline">Ingeniero de Sistemas | Desarrollador Backend Java | QA Automation Engineer</p>
       <address class="contact">
-        Lima, Perú | <a href="mailto:steepbsm@gmail.com">steepbsm@gmail.com</a> | <a href="tel:+51941435268">+51 941 435 268</a> |
+        Lima, Perú | <a href="mailto:steepbsm@gmail.com">steepbsm@gmail.com</a> | <a href="tel:+51941435268">+51 941 435 268</a><br />
         <a href="https://linkedin.com/in/steepsalvador">linkedin.com/in/steepsalvador</a> |
         <a href="https://github.com/steepsalvadorman">github.com/steepsalvadorman</a> |
         <a href="https://steepsalvador.dev">steepsalvador.dev</a>
@@ -123,17 +118,26 @@
       <h2>Perfil profesional</h2>
       <p class="item">Ingeniero de Sistemas con experiencia en desarrollo backend con Java y Spring Boot, automatización de pruebas (QA) con Playwright e integración de sistemas industriales en minería: microservicios REST, pruebas end to end (E2E) integradas a CI/CD e integración de balanzas e instrumentos de laboratorio por RS-232.</p>
 
+      <h2>Educación</h2>
+      <article class="entry">
+        <div class="line"><p><b>Universidad de Lima</b></p><span>Lima, Perú</span></div>
+        <div class="line"><p><i>Bachiller en Ingeniería de Sistemas</i></p><span>2024</span></div>
+      </article>
+
       <h2>Experiencia laboral</h2>
       <article class="entry">
-        <div class="line"><p><b>Interface Developer Analyst</b> | Mitsui Automotriz S.A. | Lima, Perú</p><span>12/2026 - Actualidad</span></div>
+        <div class="line"><p><b>Mitsui Automotriz S.A.</b></p><span>Lima, Perú</span></div>
+        <div class="line"><p><i>Interface Developer Analyst</i></p><span>12/2026 - Actualidad</span></div>
         <ul>
           <li>Integro interfaces de SAP (R/3 y S/4HANA) con los sistemas de la empresa, en el área de estrategia digital, con SAP BTP, SAP Cloud Platform Integration (CPI), Salesforce CRM, Azure y AWS.</li>
         </ul>
       </article>
 
       <article class="entry">
-        <div class="line"><p><b>Software Engineer / QA Automation Engineer</b> | HR Ingenieros Asociados | Lima, Perú</p><span>06/2026 - 12/2026</span></div>
+        <div class="line"><p><b>HR Ingenieros Asociados</b></p><span>Lima, Perú</span></div>
+        <div class="line"><p><i>Software Engineer / QA Automation Engineer</i></p><span>06/2026 - 12/2026</span></div>
         <ul>
+          <li>Lideré al equipo de desarrollo: planificación, asignación de tareas y definición de la arquitectura.</li>
           <li>Diseñé y desarrollé SIGA (Sistema Integrado de Gestión Administrativa), el ERP con el que la consultora gestiona sus proyectos mineros de punta a punta.</li>
           <li>Construí los módulos de timesheets, propuestas, licitaciones e invitaciones, valorizaciones, control de avance con curvas S, logística y personal.</li>
           <li>Monté desde cero el framework de pruebas E2E con Playwright, Java y TypeScript y lo integré al pipeline de CI/CD, de modo que cada despliegue pasa por las pruebas.</li>
@@ -141,17 +145,20 @@
       </article>
 
       <article class="entry">
-        <div class="line"><p><b>Integrated Management System (IMS) Professional Intern</b> | Marcobre S.A.C. | Nasca, Ica</p><span>09/2025 - 03/2026</span></div>
+        <div class="line"><p><b>Marcobre S.A.C.</b></p><span>Nasca, Ica</span></div>
+        <div class="line"><p><i>Integrated Management System (IMS) Professional Intern</i></p><span>09/2025 - 03/2026</span></div>
         <ul>
           <li>Desarrollé apps y flujos automáticos para el SIG con Power Apps, Power Automate, Power BI, Copilot Studio y SAP, que hoy usan varias áreas de la operación.</li>
+          <li>Pasé a Power Apps los checklists de los buques de ácido sulfúrico.</li>
           <li>Configuré y programé balanzas y buretas del laboratorio para que envíen sus lecturas al LIMS TSS vía Integration Manager, interpretando los protocolos seriales de cada equipo.</li>
           <li>Administré los flujos de firma y la documentación de la empresa en Oracle Aconex, según los estándares internos.</li>
-          <li>Apoyé en auditorías internas y externas (ISO 9001, ISO 37001 y BASC) y en el seguimiento de no conformidades.</li>
+          <li>Apoyé en auditorías internas y externas (ISO 9001, ISO 37001 y BASC) en las plantas de óxidos y concentradora, y en el seguimiento de no conformidades.</li>
         </ul>
       </article>
 
       <article class="entry">
-        <div class="line"><p><b>Software Engineering Intern</b> | Compañía Minera Condestable S.A. | Mala, Lima</p><span>01/2025 - 06/2025</span></div>
+        <div class="line"><p><b>Compañía Minera Condestable S.A.</b></p><span>Mala, Lima</span></div>
+        <div class="line"><p><i>Software Engineering Intern</i></p><span>01/2025 - 06/2025</span></div>
         <ul>
           <li>Desarrollé nuevos módulos para SIOMM, el sistema operativo de la mina, en PowerBuilder.</li>
           <li>Conecté las balanzas de mineral y de laboratorio por puerto serial RS-232 e integré sus lecturas al registro de pesaje, con lo que se dejó de digitar a mano, bajaron los errores y el pesaje de camiones se hizo más rápido.</li>
@@ -160,7 +167,8 @@
       </article>
 
       <article class="entry">
-        <div class="line"><p><b>Software Engineering Intern</b> | R&amp;B S.A.C. | Lima (remoto)</p><span>03/2024 - 09/2024</span></div>
+        <div class="line"><p><b>R&amp;B S.A.C.</b></p><span>Lima (remoto)</span></div>
+        <div class="line"><p><i>Software Engineering Intern</i></p><span>03/2024 - 09/2024</span></div>
         <ul>
           <li>Desarrollé una app Android en Kotlin con Jetpack Compose y arquitectura MVVM, conectada a una API REST.</li>
           <li>Usé Firebase para la autenticación de usuarios y la sincronización de datos en tiempo real.</li>
@@ -168,7 +176,8 @@
       </article>
 
       <article class="entry">
-        <div class="line"><p><b>Java Software Engineer</b> | NTT DATA Europe &amp; Latam | Lima, Perú</p><span>09/2019 - 02/2020</span></div>
+        <div class="line"><p><b>NTT DATA Europe &amp; Latam</b></p><span>Lima, Perú</span></div>
+        <div class="line"><p><i>Java Software Engineer</i></p><span>09/2019 - 02/2020</span></div>
         <ul>
           <li>Desarrollé microservicios REST en Java con Spring Boot, aplicando SOLID y patrones de diseño, comunicados por APIs REST y mensajería asíncrona con Kafka y RabbitMQ.</li>
           <li>Empaqueté los servicios en Docker y los desplegué en Kubernetes con pipelines de Jenkins y GitLab CI; trabajé con PostgreSQL y MongoDB a través de Spring Data.</li>
@@ -176,15 +185,21 @@
         </ul>
       </article>
 
-      <h2>Educación</h2>
-      <div class="line"><p><b>Bachiller en Ingeniería de Sistemas</b> | Universidad de Lima | Lima, Perú</p><span>2024</span></div>
-
       <h2>Proyectos</h2>
       <p class="item"><b>WeighFlow IoT</b> (Rust, RS-232, HMAC-SHA256): lee balanzas industriales en tiempo real, escribe el peso en Excel o SAP y firma cada lectura. <a href="https://github.com/steepsalvadorman/MiningSmartScale">github.com/steepsalvadorman/MiningSmartScale</a></p>
       <p class="item"><b>DaiBot</b> (Rust, Axum, PostgreSQL): bot para Kick que verifica la firma RSA de cada webhook y controla video, TTS y overlay de OBS. <a href="https://github.com/steepsalvadorman/DaiBotkick">github.com/steepsalvadorman/DaiBotkick</a></p>
       <p class="item"><b>E-commerce en microservicios</b> (Java, Spring Cloud, Keycloak): gateway, Config Server, Eureka y servicios de producto, pedido, inventario y notificación. <a href="https://github.com/steepsalvadorman/microservices_java">github.com/steepsalvadorman/microservices_java</a></p>
+      <p class="item"><b>Evaluador ROSA</b> (Python, MediaPipe, OpenCV): evalúa la ergonomía de puestos de oficina midiendo la postura por cámara y exporta el informe a Excel. <a href="https://github.com/steepsalvadorman/newposture_detector">github.com/steepsalvadorman/newposture_detector</a></p>
 
-      <h2>Habilidades técnicas</h2>
+      <h2>Certificaciones</h2>
+      <ul>
+        <li>Data Science: Machine Learning, HarvardX (2025)</li>
+        <li>Microsoft Azure Fundamentals AZ-900, EducacionIT (2024)</li>
+        <li>AWS Knowledge: Architecting, AWS (2023)</li>
+        <li>Oracle Cloud Infrastructure Foundations Associate, Oracle (2022)</li>
+      </ul>
+
+      <h2>Habilidades e intereses</h2>
       <p class="item"><b>Lenguajes:</b> Java, TypeScript, Kotlin, Rust, C, SQL, PowerBuilder</p>
       <p class="item"><b>Backend:</b> Spring Boot, Spring Cloud, Spring WebFlux, Spring Data JPA, microservicios, API REST, Kafka, RabbitMQ</p>
       <p class="item"><b>Testing y QA:</b> Playwright, Cypress, Appium, Karate DSL, Cucumber (BDD), JUnit, Mockito, Page Object Model</p>
@@ -193,12 +208,8 @@
       <p class="item"><b>Bases de datos:</b> PostgreSQL, MySQL, Oracle, MongoDB</p>
       <p class="item"><b>Integración empresarial:</b> SAP R/3, SAP S/4HANA, SAP BTP, SAP CPI, Salesforce CRM</p>
       <p class="item"><b>Integración industrial:</b> RS-232, protocolos de instrumentos, LIMS, Power Apps, Power Automate, Power BI</p>
-
-      <h2>Certificaciones</h2>
-      <p class="item">Oracle Cloud Infrastructure Foundations Associate (Oracle, 2022); Microsoft Azure Fundamentals AZ-900 (EducacionIT, 2024); AWS Knowledge: Architecting (AWS, 2023); Data Science: Machine Learning (HarvardX, 2025)</p>
-
-      <h2>Idiomas</h2>
-      <p class="item">Español (nativo); inglés (avanzado); francés (básico); italiano (básico)</p>
+      <p class="item"><b>Idiomas:</b> Español (nativo), inglés (avanzado), francés (básico), italiano (básico)</p>
+      <p class="item"><b>Intereses:</b> ingeniería inversa, programación de videojuegos, kernel de Linux y deep learning</p>
     </main>
   </body>
 </html>
