@@ -410,7 +410,6 @@ html:not(.js) .js-only {
 .track h3,
 .company,
 .interests p,
-.caption p,
 .results p,
 .chip dd,
 .project-text > p,
@@ -439,7 +438,6 @@ html:not(.js) .js-only {
   max-width: 23ch;
 }
 .results,
-.cases,
 .interests,
 .chips,
 .projects {
@@ -447,7 +445,6 @@ html:not(.js) .js-only {
   gap: 1rem;
 }
 .results,
-.cases,
 .projects,
 .chips,
 .topics {
@@ -460,7 +457,6 @@ html:not(.js) .js-only {
 .results h3 {
   font-size: clamp(1.55rem, 2.2vw, 2.25rem);
 }
-.cases li,
 .chip,
 .project,
 .interests li {
@@ -470,7 +466,7 @@ html:not(.js) .js-only {
   padding: clamp(1.2rem, 2vw, 2rem);
   transition: border-color 0.25s;
 }
-:is(.cases li, .chip, .project, .interests li):hover {
+:is(.chip, .project, .interests li):hover {
   border-color: #518878;
 }
 .project {
@@ -614,12 +610,8 @@ html:not(.js) .js-only {
     grid-template-columns: 1.4fr 1fr;
     gap: 4rem;
   }
-  .cases,
   .projects {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .results {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 39.99rem) {

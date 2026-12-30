@@ -30,15 +30,8 @@ export interface Project {
 }
 
 export interface Achievement {
-  title: string;
-  /** Cifra que se muestra en grande, cuando el logro la tiene. */
-  figure?: string;
-  description: string;
-}
-
-export interface FieldworkItem {
-  drawing: 'buque' | 'planta' | 'laboratorio';
-  title: string;
+  /** Cifra que se muestra en grande. */
+  figure: string;
   description: string;
 }
 
@@ -92,7 +85,7 @@ export const experience: Experience[] = [
     responsibilities: [
       'Desarrollo del Sistema Integrado de Gestión.',
       'Oracle Aconex conectado a Power BI.',
-      'Flujos automatizados en Power Platform.',
+      'Flujos en Power Platform, como los checklists de buques de ácido sulfúrico.',
       'Balanzas y buretas del laboratorio conectadas al LIMS.',
       'Soporte en auditorías ISO 9001, ISO 37001 y BASC.',
     ],
@@ -133,40 +126,12 @@ export const experience: Experience[] = [
 
 export const achievements: Achievement[] = [
   {
-    title: 'Banca BCP',
     figure: '30%',
     description: 'Menos tiempo de respuesta del equipo con herramientas internas para el BCP.',
   },
   {
-    title: 'Migración en dos semanas',
     figure: '2 semanas',
     description: 'Lo que tomó pasar dos plataformas de Laravel a Spring Boot y React.',
-  },
-  {
-    title: 'Pesaje minero',
-    description: 'PowerBuilder y Rust en el pesaje de volquetes.',
-  },
-  {
-    title: 'Flota de buques',
-    description: 'Checklists de buques de ácido sulfúrico pasados a Power Apps.',
-  },
-];
-
-export const fieldwork: FieldworkItem[] = [
-  {
-    drawing: 'buque',
-    title: 'Buques de ácido sulfúrico',
-    description: 'Pasé los checklists de los buques a Power Apps.',
-  },
-  {
-    drawing: 'planta',
-    title: 'Plantas de óxidos y concentradora',
-    description: 'Di soporte en las auditorías ISO 9001 e ISO 37001.',
-  },
-  {
-    drawing: 'laboratorio',
-    title: 'Laboratorio químico',
-    description: 'Configuré balanzas y buretas para que envíen sus lecturas al LIMS.',
   },
 ];
 

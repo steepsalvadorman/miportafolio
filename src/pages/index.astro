@@ -5,7 +5,6 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SkillsPanel from '../components/SkillsPanel.astro';
 import SystemArt from '../components/SystemArt.astro';
-import Fieldwork from '../components/Fieldwork.astro';
 import {
   achievements,
   education,
@@ -74,11 +73,52 @@ const personSchema = {
         <p class="role">{personalInfo.headline}</p>
         <p class="lead">{summary}</p>
         <div class="actions">
-          <a href="#proyectos" class="btn btn-solid">Ver proyectos <Icon name="arrow-right" /></a>
+          <a href={email} class="btn btn-solid">Contactar por correo</a>
           <a href={personalInfo.cv} download class="btn btn-line"><Icon name="download" /> Descargar CV</a>
         </div>
       </div>
       <SystemArt />
+    </div>
+  </section>
+
+  <section id="proyectos" aria-labelledby="proyectos-titulo" class="band">
+    <div class="wrap">
+      <SectionHeading
+        id="proyectos-titulo"
+        title="Proyectos"
+        intro="Integración industrial, tiempo real y microservicios."
+      />
+      <ul class="projects">
+        {
+          featured.map((project) => (
+            <li data-reveal>
+              <ProjectCard project={project} anchor={projectAnchor(project.id)} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="sub">Otros proyectos</h3>
+      <ul class="more">
+        {
+          moreProjects.map((project) => (
+            <li>
+              <h4 id={projectAnchor(project.id)}>{project.title}</h4>
+              <div>
+                <p>{project.description}</p>
+                <p class="tech"><span class="sr-only">Tecnologías: </span>{project.technologies.join(', ')}</p>
+              </div>
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="link">
+                  Código
+                  <Icon name="arrow-up-right" />
+                  <span class="sr-only"> de {project.title} (se abre en una pestaña nueva)</span>
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -116,51 +156,8 @@ const personSchema = {
         {
           achievements.map((achievement) => (
             <li>
-              <h3>{achievement.figure ?? achievement.title}</h3>
+              <h3>{achievement.figure}</h3>
               <p>{achievement.description}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <Fieldwork />
-
-  <section id="proyectos" aria-labelledby="proyectos-titulo" class="band">
-    <div class="wrap">
-      <SectionHeading
-        id="proyectos-titulo"
-        title="Proyectos"
-        intro="Integración industrial, tiempo real y microservicios."
-      />
-      <ul class="projects">
-        {
-          featured.map((project) => (
-            <li data-reveal>
-              <ProjectCard project={project} anchor={projectAnchor(project.id)} />
-            </li>
-          ))
-        }
-      </ul>
-
-      <h3 class="sub">Otros proyectos</h3>
-      <ul class="more">
-        {
-          moreProjects.map((project) => (
-            <li>
-              <h4 id={projectAnchor(project.id)}>{project.title}</h4>
-              <div>
-                <p>{project.description}</p>
-                <p class="tech"><span class="sr-only">Tecnologías: </span>{project.technologies.join(', ')}</p>
-              </div>
-              {project.githubUrl && (
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="link">
-                  Código
-                  <Icon name="arrow-up-right" />
-                  <span class="sr-only"> de {project.title} (se abre en una pestaña nueva)</span>
-                </a>
-              )}
             </li>
           ))
         }
