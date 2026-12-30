@@ -27,7 +27,7 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#0a0733" />
+    <meta name="theme-color" content="#081114" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:site_name" content="Steep Salvador" />
@@ -39,12 +39,10 @@ const {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="/og.png" />
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dela-gothic-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       document.documentElement.classList.add('js');
-      if ('IntersectionObserver' in window) document.documentElement.classList.add('reveals');
     </script>
     <slot name="head" />
   </head>
@@ -67,22 +65,6 @@ const {
         { rootMargin: '0px 0px -12% 0px' },
       );
       document.querySelectorAll('[data-reveal]').forEach((element) => seen.observe(element));
-
-      // Cada palabra se enciende al cruzar una línea a dos tercios de la pantalla.
-      const words = Array.from(document.querySelectorAll<HTMLElement>('[data-tagline] span'));
-      const lit = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const target = entry.target as HTMLElement;
-            const line = words.filter((word) => word.offsetTop === target.offsetTop);
-            target.style.transitionDelay = `${line.indexOf(target) * 90}ms`;
-            target.classList.add('is-lit');
-            lit.unobserve(target);
-          }),
-        { rootMargin: '0px 0px -30% 0px' },
-      );
-      words.forEach((word) => lit.observe(word));
     </script>
   </body>
 </html>

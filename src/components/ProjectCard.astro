@@ -6,14 +6,13 @@ import type { Project } from '../data/portfolio';
 interface Props {
   project: Project;
   anchor: string;
-  wide?: boolean;
 }
 
-const { project, anchor, wide = false } = Astro.props;
+const { project, anchor } = Astro.props;
 const flowLabels = ['Entrada', 'Proceso', 'Salida'];
 ---
 
-<article class:list={['project', wide && 'project-wide']}>
+<article class="project">
   <ProjectArt name={project.title} />
   <div class="project-text">
     <h3 id={anchor}>{project.title}</h3>

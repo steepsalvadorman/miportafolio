@@ -1,15 +1,14 @@
 ---
-import Drawing from '../components/Drawing.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Página no encontrada | Steep Salvador" description="La página solicitada no existe." noindex>
   <section class="page-head page-head-tall" aria-labelledby="error-titulo">
     <div class="wrap">
+      <p class="eyebrow">Error 404</p>
       <h1 id="error-titulo">Esta página no existe</h1>
       <p class="lead">Puede que el enlace haya cambiado. Desde el inicio llegas a los proyectos, la experiencia y el contacto.</p>
       <div class="actions"><a href="/" class="btn btn-solid">Volver al inicio</a></div>
     </div>
-    <div class="truck-crop"><Drawing name="volquete" /></div>
   </section>
 </Layout>

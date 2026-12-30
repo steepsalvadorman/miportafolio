@@ -4,10 +4,8 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SkillsPanel from '../components/SkillsPanel.astro';
-import Drawing from '../components/Drawing.astro';
+import SystemArt from '../components/SystemArt.astro';
 import Fieldwork from '../components/Fieldwork.astro';
-import Ridge from '../components/Ridge.astro';
-import WeighScene from '../components/WeighScene.astro';
 import {
   achievements,
   education,
@@ -69,29 +67,27 @@ const personSchema = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
 
   <section id="portafolio" aria-labelledby="hero-titulo" class="hero">
-    <div class="wrap hero-text">
-      <h1 id="hero-titulo">
-        {personalInfo.name}<span class="sr-only">, </span>
-        <span class="role">{personalInfo.headline}</span>
-      </h1>
-      <p class="lead">{summary}</p>
-      <div class="actions">
-        <a href={email} class="btn btn-solid">Contactar por correo</a>
-        <a href={personalInfo.cv} download class="btn btn-line">
-          <Icon name="download" />
-          Descargar CV
-        </a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">{personalInfo.title}</p>
+        <h1 id="hero-titulo">{personalInfo.name}<span aria-hidden="true">.</span></h1>
+        <p class="role">{personalInfo.headline}</p>
+        <p class="lead">{summary}</p>
+        <div class="actions">
+          <a href="#proyectos" class="btn btn-solid">Ver proyectos <Icon name="arrow-right" /></a>
+          <a href={personalInfo.cv} download class="btn btn-line"><Icon name="download" /> Descargar CV</a>
+        </div>
       </div>
+      <SystemArt />
     </div>
-    <WeighScene />
   </section>
 
-  <section id="experiencia" aria-labelledby="experiencia-titulo" class="band band-cream">
+  <section id="experiencia" aria-labelledby="experiencia-titulo" class="band">
     <div class="wrap split">
       <SectionHeading
         id="experiencia-titulo"
         title="Experiencia"
-        intro="Automotriz, minería, banca y consultoría, unidas por lo mismo: hacer que los sistemas se entiendan."
+        intro="Integro sistemas en los sectores automotriz, minero y bancario."
       />
       <ol class="track">
         {
@@ -113,12 +109,9 @@ const personSchema = {
     </div>
   </section>
 
-  <section aria-label="Resultados" class="band-blue">
-    <Ridge color="var(--color-blue)" />
+  <section aria-label="Resultados" class="band results-band">
     <div class="wrap">
-      <p class="tagline" data-tagline>
-        {tagline.split(' ').map((word) => <><span>{word}</span>{' '}</>)}
-      </p>
+      <p class="tagline">{tagline}</p>
       <ul class="results" data-reveal>
         {
           achievements.map((achievement) => (
@@ -130,7 +123,6 @@ const personSchema = {
         }
       </ul>
     </div>
-    <Ridge color="var(--color-ink)" />
   </section>
 
   <Fieldwork />
@@ -144,9 +136,9 @@ const personSchema = {
       />
       <ul class="projects">
         {
-          featured.map((project, index) => (
+          featured.map((project) => (
             <li data-reveal>
-              <ProjectCard project={project} anchor={projectAnchor(project.id)} wide={index === 0} />
+              <ProjectCard project={project} anchor={projectAnchor(project.id)} />
             </li>
           ))
         }
@@ -202,7 +194,7 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="intereses" aria-labelledby="intereses-titulo" class="band band-ruled">
+  <section id="intereses" aria-labelledby="intereses-titulo" class="band">
     <div class="wrap split">
       <SectionHeading id="intereses-titulo" title="Intereses" intro="Lo que estudio y programo por mi cuenta." />
       <ul class="interests">
@@ -218,8 +210,7 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="contacto" aria-labelledby="contacto-titulo" class="contact">
-    <Ridge color="var(--color-blue)" />
+  <section id="contacto" aria-labelledby="contacto-titulo" class="band contact">
     <div class="wrap">
       <div>
         <h2 id="contacto-titulo">¿Tienes un sistema que construir, probar o integrar?</h2>
@@ -249,7 +240,6 @@ const personSchema = {
         }
       </dl>
     </div>
-    <div class="truck-crop"><Drawing name="volquete" reuse /></div>
   </section>
 </Layout>
 
