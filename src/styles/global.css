@@ -7,30 +7,36 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('/fonts/dela-gothic-one-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
+  --font-display: 'Dela Gothic One', 'Geist', system-ui, sans-serif;
   --font-sans: 'Geist', system-ui, sans-serif;
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* El paisaje de una mina de cobre: cielo, malaquita y mineral. */
-  --color-sky: #f7dcc8;
-  --color-deep: #0b3d35;
-  --color-deeper: #072c26;
-  --color-copper: #ee9a66;
-  --color-copper-dark: #dd834a;
-  --color-peach: #f9c09a;
-  --color-green: #0b6652;
-  --color-ink: #10201c;
-  --color-muted: #4b5d58;
-  --color-on-deep-muted: #b9d0ca;
-  --color-line: #d3dcd9;
-  --color-tint: #e6eee8;
+  /* Tinta, azul eléctrico y luz sobreexpuesta. */
+  --color-ink: #0b0a14;
+  --color-navy: #0a0733;
+  --color-blue: #0a3cff;
+  --color-cream: #fff6d6;
+  --color-yellow: #ffd21f;
+  --color-pink: #ff9ccb;
+  --color-lilac: #b9b4ff;
+  --color-muted: #4a4863;
+  --color-line: #0b0a14;
+  --checker: repeating-conic-gradient(var(--color-ink) 0 25%, var(--color-blue) 0 50%);
 }
 
 @layer base {
   html {
     color-scheme: light;
     scroll-padding-top: 6rem;
-    background: var(--color-sky);
+    background: var(--color-navy);
   }
 
   body {
@@ -48,24 +54,26 @@
   h2,
   h3,
   h4 {
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
   h1 {
-    @apply text-5xl md:text-6xl lg:text-7xl;
-    max-width: 680px;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.75rem, 7.5vw, 7rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   h2 {
-    @apply text-4xl md:text-5xl;
-    letter-spacing: -0.03em;
+    @apply text-4xl md:text-6xl;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
 
   h3 {
     @apply text-xl;
-    letter-spacing: -0.01em;
   }
 
   p,
@@ -75,18 +83,21 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-green);
+    outline: 2px solid var(--color-blue);
     outline-offset: 4px;
   }
 
-  .band-deep :focus-visible,
-  .scene :focus-visible,
+  .band-blue :focus-visible,
+  .band-ink :focus-visible,
+  .hero-text :focus-visible,
+  .page-head :focus-visible,
+  .contact :focus-visible,
   .site-footer :focus-visible {
-    outline-color: var(--color-peach);
+    outline-color: var(--color-yellow);
   }
 
   ::selection {
-    background: var(--color-copper);
+    background: var(--color-yellow);
     color: var(--color-ink);
   }
 
@@ -116,17 +127,17 @@
     padding-block: 4rem;
   }
 
-  .band-tint {
-    background: var(--color-tint);
+  .band-cream {
+    background: var(--color-cream);
+  }
+
+  .band-ink {
+    background: var(--color-ink);
+    color: #fff;
   }
 
   .band-ruled {
     padding-top: 0;
-  }
-
-  .band-deep {
-    background: var(--color-deep);
-    color: #fff;
   }
 
   .split {
@@ -157,8 +168,8 @@
     color: var(--color-muted);
   }
 
-  .band-deep .section-head p {
-    color: var(--color-on-deep-muted);
+  .band-ink .section-head p {
+    color: var(--color-lilac);
   }
 
   @media (min-width: 56rem) {
@@ -178,7 +189,14 @@
   .ridge {
     display: block;
     width: 100%;
-    height: 4rem;
+    height: 5.5rem;
+    position: relative;
+    margin-block: 0 -2px;
+  }
+
+  .checker-strip {
+    height: 3rem;
+    background: var(--checker) 0 0 / 3rem 3rem;
   }
 
   .skip-link {
@@ -226,7 +244,7 @@
     min-height: 2.75rem;
     align-items: center;
     gap: 0.5rem;
-    color: var(--color-green);
+    color: var(--color-blue);
     font-weight: 600;
   }
 
@@ -256,9 +274,8 @@
     min-height: 2.75rem;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid transparent;
-    border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid var(--color-ink);
     font-weight: 600;
     cursor: pointer;
     transition:
@@ -277,26 +294,20 @@
   }
 
   .btn-solid {
-    background: var(--color-deep);
-    color: #fff;
+    background: var(--color-yellow);
+    color: var(--color-ink);
   }
 
-  .btn-solid:hover {
-    background: var(--color-green);
-  }
-
-  .btn-line {
-    border-color: currentColor;
-  }
-
-  .btn-line:hover {
+  .btn-line,
+  .btn-ink {
     background: var(--color-ink);
     color: #fff;
   }
 
-  .scene .btn-line:hover {
-    border-color: var(--color-peach);
-    background: var(--color-peach);
+  .btn-solid:hover,
+  .btn-line:hover,
+  .btn-ink:hover:enabled {
+    background: var(--color-pink);
     color: var(--color-ink);
   }
 
@@ -326,9 +337,8 @@
     justify-content: space-between;
     gap: 0 2rem;
     padding: 0.25rem 1.5rem;
-    border-radius: 1rem;
-    background: rgb(255 255 255 / 0.82);
-    backdrop-filter: blur(16px);
+    background: var(--color-ink);
+    color: #fff;
     pointer-events: auto;
   }
 
@@ -336,7 +346,7 @@
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    font-weight: 600;
+    font-family: var(--font-display);
     white-space: nowrap;
   }
 
@@ -354,7 +364,11 @@
     font-weight: 500;
     text-underline-offset: 0.5em;
     text-decoration-thickness: 2px;
-    text-decoration-color: var(--color-copper-dark);
+    text-decoration-color: var(--color-yellow);
+  }
+
+  .bar :focus-visible {
+    outline-color: var(--color-yellow);
   }
 
   .site-nav a:hover,
@@ -402,8 +416,8 @@
     inset: 0;
     overflow-y: auto;
     padding-block: 6rem 2rem;
-    background: rgb(247 220 200 / 0.96);
-    backdrop-filter: blur(24px);
+    background: var(--color-blue);
+    color: #fff;
     pointer-events: auto;
   }
 
@@ -430,15 +444,14 @@
     display: flex;
     min-height: 4rem;
     align-items: center;
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
   }
 
   .menu .menu-minor a {
     @apply text-lg;
     min-height: 3rem;
+    font-family: var(--font-sans);
     font-weight: 500;
-    letter-spacing: 0;
   }
 
   .menu li:not(.menu-minor) + .menu-minor {
@@ -461,7 +474,7 @@
     html:not(.js) .site-header {
       position: static;
       padding: 1rem;
-      background: var(--color-sky);
+      background: var(--color-navy);
     }
 
     html:not(.js) .bar {
@@ -469,237 +482,249 @@
     }
   }
 
-  /* Paisaje */
+  /* Portada */
   .hero,
-  .contact,
-  .page-head {
+  .page-head,
+  .contact {
     position: relative;
     overflow: hidden;
-    background: var(--color-sky);
+    color: #fff;
   }
 
-  .hero h1,
-  .page-head h1 {
-    width: fit-content;
-    background: linear-gradient(to right, #000, #5c4a40) text;
-    color: transparent;
+  .hero {
+    background: linear-gradient(var(--color-navy), var(--color-blue) 58%, #7d9bff 78%, var(--color-cream) 97%);
+  }
+
+  .page-head {
+    background: linear-gradient(var(--color-navy), var(--color-blue));
   }
 
   .hero-text {
     position: relative;
     z-index: 1;
     padding-top: 7rem;
+    pointer-events: none;
+  }
+
+  .hero-text > * {
+    pointer-events: auto;
+  }
+
+  .hero h1 {
+    width: min-content;
+    font-size: clamp(3.25rem, 7.25vw, 7rem);
+    line-height: 1.02;
+  }
+
+  .role {
+    display: block;
+    width: max-content;
+    margin-top: 1rem;
+    padding: 0.35em 0.6em;
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    font-size: clamp(1.125rem, 2.2vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: 0;
+    transform: rotate(-3deg);
+  }
+
+  .drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-display);
+  }
+
+  .scene-truck .drawing,
+  .truck-crop .drawing {
+    height: auto;
+    overflow: visible;
+    /* Contraluz: blanco pegado a la tinta, amarillo y rosa alrededor. */
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(-6px -4px 0 var(--color-yellow)) drop-shadow(8px 6px 22px rgb(255 156 203 / 0.7));
   }
 
   .scene {
-    --focus: 830;
     position: relative;
-    background: var(--color-deep);
-    color: #fff;
+    padding-bottom: 4rem;
   }
 
-  /* 2200 px fijos: --focus es la coordenada del dibujo que queda en el centro. */
-  .landscape {
-    width: 2200px;
-    max-width: none;
-    height: 700px;
-    margin-left: calc(50% - (var(--focus) + 380) * 1px);
+  .scene-truck {
+    width: min(118vw, 40rem);
+    margin: 1rem 0 0 50%;
+    translate: -50%;
   }
 
-  .hero .scene {
-    margin-top: -5rem;
-    background: none;
-  }
-
-  .hero .scene-note {
-    background: var(--color-deep);
-    padding-block: 1rem;
-  }
-
-  .scene-note p {
-    @apply text-base;
+  .sheet {
+    position: relative;
     max-width: 24rem;
-    margin-bottom: 1rem;
-    color: var(--color-on-deep-muted);
+    margin: -3rem 1rem 0;
+    padding: 1.25rem;
+    border: 4px solid var(--color-ink);
+    background: #fff;
+    color: var(--color-ink);
   }
 
-  .scene-display {
-    fill: var(--color-peach);
-    font-size: 20px;
+  .sheet table {
+    align-self: start;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+
+  .sheet th {
+    padding-bottom: 0.25rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
   }
 
-  .scene-label {
-    fill: #fff;
-    font-size: 14px;
-    font-weight: 500;
+  .sheet td {
+    @apply text-xl;
+    width: 50%;
+    padding-block: 0.375rem;
+    border-top: 2px solid var(--color-ink);
+    font-weight: 600;
   }
 
-  .scene-cell {
-    fill: var(--color-ink);
-    font-size: 16px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
+  .sheet [data-row]:first-child td {
+    background: var(--color-yellow);
   }
 
-  .scene-short {
-    display: flow-root;
-    height: 22rem;
-    margin-top: 6rem;
-    background: none;
+  .sheet p {
+    margin-block: 0.75rem 1rem;
+    color: var(--color-muted);
   }
 
-  .scene-short .landscape {
-    margin-top: -11rem;
+  @media (min-width: 64rem) {
+    .sheet p {
+      margin-top: 0;
+    }
   }
 
-  @media (max-width: 22.5rem) {
-    .hero .landscape {
-      zoom: 0.84;
+  .truck-crop {
+    height: 26rem;
+    margin-top: 2rem;
+    overflow: hidden;
+  }
+
+  .truck-crop .drawing {
+    width: min(140vw, 48rem);
+    max-width: none;
+    margin: 1.5rem auto 0;
+  }
+
+  @media (max-width: 39.99rem) {
+    .truck-crop .drawing {
+      margin-left: -20vw;
     }
   }
 
   @media (min-width: 64rem) {
+    .hero {
+      min-height: max(100svh, 57rem);
+    }
+
     .hero-text {
-      padding-top: 9rem;
+      padding-top: clamp(7.5rem, 15vh, 12rem);
     }
 
-    .hero .scene {
-      --focus: 780;
-      margin-top: -21rem;
+    .hero .lead {
+      max-width: 27rem;
     }
 
-    .hero .scene-note {
+    .scene {
+      position: static;
+      padding: 0;
+    }
+
+    .scene-truck {
       position: absolute;
-      inset: auto 0 2rem;
-      padding-bottom: 0;
-      background: none;
-      pointer-events: none;
+      right: max(-3rem, calc(50% - 50rem));
+      bottom: 1rem;
+      width: min(56vw, 52rem);
+      margin: 0;
+      translate: none;
     }
 
-    .scene-note > * {
-      pointer-events: auto;
-    }
-
-    .scene-note p {
-      max-width: 17rem;
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .hero .scene {
-      --focus: 620;
-    }
-  }
-
-  @media (min-width: 2200px) {
-    .landscape {
-      width: 100%;
-      height: auto;
-      margin-left: 0;
+    .sheet {
+      position: absolute;
+      left: max(3rem, calc(50% - 36rem));
+      bottom: 2rem;
+      display: grid;
+      width: 34rem;
+      max-width: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1.25rem;
+      margin: 0;
     }
   }
 
-  /* Experiencia: una veta de cobre que cambia de lado en cada empleo */
-  .vein > li {
+  /* Experiencia: una manga de damero recorre los empleos */
+  .track {
     position: relative;
-    padding: 0 0 4rem 6rem;
+    padding-left: 4rem;
   }
 
-  .vein > li:last-child {
-    padding-bottom: 0;
-  }
-
-  .vein-line {
-    position: absolute;
-    inset: 0.25rem auto -0.25rem 0;
-    display: flex;
-    width: 4rem;
-    flex-direction: column;
-    color: var(--color-copper-dark);
-  }
-
-  .vein-line i {
-    flex: 1;
-    margin-left: 0.5rem;
-    border-left: 4px solid;
-  }
-
-  .vein-line svg {
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-left: 0.5rem;
-  }
-
-  .vein-line::before {
+  .track::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 4px solid;
-    border-radius: 50%;
-    background: var(--color-deep);
+    inset: 0 auto 0 0;
+    width: 2rem;
+    border: 4px solid var(--color-ink);
+    background: var(--checker) 0 0 / 1.5rem 1.5rem;
   }
 
-  .vein > li:first-child .vein-line::before {
-    background: var(--color-peach);
-  }
-
-  .vein > li:nth-child(even) .vein-line {
-    transform: translateX(2.25rem) scaleX(-1);
-    /* El centro del nodo: así el reflejo no acerca la línea al texto y las diagonales encajan. */
-    transform-origin: 0.625rem 0;
-  }
-
-  .vein > li:last-child .vein-line :is(i, svg) {
-    display: none;
+  .track > li + li {
+    margin-top: 3.5rem;
   }
 
   .period {
-    @apply text-base;
-    color: var(--color-peach);
-    font-weight: 500;
+    width: fit-content;
+    padding: 0.125rem 0.625rem;
+    background: var(--color-blue);
+    color: #fff;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
 
-  .vein h3 {
+  .track h3 {
     @apply text-2xl;
-    margin-top: 0.25rem;
+    margin-top: 0.75rem;
   }
 
   .company {
-    font-weight: 500;
+    margin-top: 0.25rem;
+    font-weight: 600;
   }
 
-  .vein ul {
+  .track ul {
     display: grid;
     gap: 0.25rem;
     margin-top: 0.75rem;
-    color: var(--color-on-deep-muted);
+    color: var(--color-muted);
   }
 
   /* Lema y resultados */
-  .band-copper {
-    background: var(--color-copper);
+  /* Los extremos llevan el color vecino para que no asome una línea en el borde. */
+  .band-blue {
+    background: linear-gradient(var(--color-cream) 1rem, var(--color-blue) 0 calc(100% - 4px), var(--color-ink) 0);
+    color: #fff;
   }
 
-  .band-copper > .ridge:first-child {
+  .band-blue > .ridge:first-child {
     margin-bottom: 4rem;
-    background: var(--color-deep);
+    background: linear-gradient(var(--color-cream) 90%, transparent 0);
   }
 
-  .band-copper > .ridge:last-child {
+  .band-blue > .ridge:last-child {
     margin-top: 4rem;
   }
 
   .tagline {
     @apply text-4xl md:text-6xl lg:text-7xl;
-    max-width: 62rem;
-    font-weight: 600;
-    letter-spacing: -0.035em;
+    max-width: 68rem;
+    font-family: var(--font-display);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -728,11 +753,93 @@
 
   .results h3 {
     @apply text-3xl;
-    letter-spacing: -0.03em;
+    color: var(--color-yellow);
   }
 
   .results p {
     margin-top: 0.5rem;
+  }
+
+  /* En la operación: una página de cómic con márgenes de tinta */
+  .fieldwork {
+    padding-top: 3rem;
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .fieldwork .section-head p {
+    color: var(--color-lilac);
+  }
+
+  .page {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    padding: 0 0.75rem 0.75rem;
+  }
+
+  .panel {
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    background: linear-gradient(var(--color-navy), var(--color-blue) 45%, var(--color-cream) 80%);
+  }
+
+  .panel-planta {
+    background: linear-gradient(var(--color-pink), var(--color-cream) 60%);
+  }
+
+  .panel-laboratorio {
+    background: linear-gradient(var(--color-yellow), #fff 65%);
+  }
+
+  .panel .drawing {
+    height: clamp(16rem, 70vw, 30rem);
+  }
+
+  .caption {
+    flex: 1;
+    padding: 1rem 1.25rem 1.25rem;
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .caption h3 {
+    @apply text-2xl;
+  }
+
+  .caption p {
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    .page {
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .panel {
+      position: relative;
+    }
+
+    .panel-buque {
+      grid-column: 1 / -1;
+    }
+
+    .panel .drawing {
+      height: clamp(26rem, 42vw, 46rem);
+    }
+
+    .panel-buque .drawing {
+      height: clamp(30rem, 48vw, 54rem);
+    }
+
+    .panel-buque .caption {
+      position: absolute;
+      bottom: 2rem;
+      right: max(1.5rem, calc(50% - 36rem));
+      max-width: 26rem;
+      border: 4px solid var(--color-ink);
+    }
   }
 
   /* Proyectos */
@@ -748,14 +855,21 @@
     overflow: hidden;
     height: 100%;
     flex-direction: column;
-    border-radius: 1.5rem;
-    background: var(--color-tint);
+    border: 4px solid var(--color-ink);
+    background: #fff;
   }
 
   .art {
     display: block;
     width: 100%;
     aspect-ratio: 7 / 4;
+    border-bottom: 4px solid var(--color-ink);
+  }
+
+  .art [fill]:not([stroke], rect:first-child) {
+    stroke: var(--color-ink);
+    stroke-width: 4;
+    stroke-linejoin: round;
   }
 
   .project-text {
@@ -767,7 +881,6 @@
 
   .project h3 {
     @apply text-3xl;
-    letter-spacing: -0.03em;
   }
 
   .project-text > p {
@@ -791,7 +904,7 @@
   }
 
   .flow dt {
-    color: var(--color-green);
+    color: var(--color-blue);
     font-weight: 600;
   }
 
@@ -825,6 +938,8 @@
       height: 100%;
       min-height: 26rem;
       aspect-ratio: auto;
+      border-right: 4px solid var(--color-ink);
+      border-bottom: 0;
     }
   }
 
@@ -842,7 +957,7 @@
     display: grid;
     gap: 0.25rem 2rem;
     padding-block: 1.5rem;
-    border-top: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-line);
   }
 
   .more h4 {
@@ -860,49 +975,28 @@
     }
   }
 
-  /* Tecnologías: cada grupo es un circuito integrado con sus patas */
+  /* Tecnologías */
   .chips {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: 2rem 3rem;
+    gap: 1.5rem;
     margin-top: 3rem;
-    padding-inline: 0.75rem;
   }
 
   .chip {
-    position: relative;
-    min-height: 10rem;
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    background: var(--color-deep);
-    color: #fff;
-  }
-
-  .chip::before,
-  .chip::after {
-    content: '';
-    position: absolute;
-    inset-block: 1rem;
-    width: 0;
-    border-left: 0.75rem dashed var(--color-copper-dark);
-  }
-
-  .chip::before {
-    right: 100%;
-  }
-
-  .chip::after {
-    left: 100%;
+    padding: 1.5rem 1.5rem 1.5rem 3.5rem;
+    background:
+      repeating-conic-gradient(var(--color-ink) 0 25%, var(--color-yellow) 0 50%) 0 0 / 2rem 2rem repeat-y,
+      var(--color-blue);
   }
 
   .chip dt {
     @apply text-xl;
-    font-weight: 600;
+    font-family: var(--font-display);
   }
 
   .chip dd {
     margin-top: 0.5rem;
-    color: var(--color-on-deep-muted);
   }
 
   /* Formación e intereses */
@@ -921,7 +1015,7 @@
     justify-content: space-between;
     gap: 0 2rem;
     padding-block: 0.75rem;
-    border-top: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-line);
   }
 
   .courses span:first-child {
@@ -944,16 +1038,25 @@
   }
 
   /* Contacto y pie */
+  .contact {
+    background: linear-gradient(#fff 1rem, var(--color-blue) 0 8rem, var(--color-navy));
+  }
+
+  .contact > .ridge {
+    margin-top: 0;
+    background: linear-gradient(#fff 90%, transparent 0);
+  }
+
   .contact > .wrap {
     position: relative;
     z-index: 1;
     display: grid;
     gap: 3rem;
-    padding-top: 6rem;
+    padding-top: 4rem;
   }
 
   .contact h2 {
-    max-width: 680px;
+    max-width: 54rem;
   }
 
   .contact [data-copy-status] {
@@ -988,8 +1091,9 @@
   }
 
   .site-footer {
-    background: var(--color-deep);
-    color: var(--color-on-deep-muted);
+    border-top: 4px solid var(--color-ink);
+    background: var(--color-navy);
+    color: var(--color-lilac);
   }
 
   .site-footer .wrap {
@@ -1017,7 +1121,7 @@
   .page-head > .wrap {
     position: relative;
     z-index: 1;
-    padding-top: 8rem;
+    padding-block: 9rem 4rem;
   }
 
   .topics {
@@ -1033,8 +1137,8 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
-    border-radius: 0.5rem;
     background: #fff;
+    color: var(--color-ink);
     font-weight: 500;
     transition:
       background-color 0.3s var(--ease-settle),
@@ -1042,8 +1146,7 @@
   }
 
   .topics a:hover {
-    background: var(--color-deep);
-    color: #fff;
+    background: var(--color-yellow);
   }
 
   .topics span {
@@ -1056,7 +1159,7 @@
   }
 
   .topic-groups > section + section {
-    border-top: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-line);
   }
 
   .topic-groups h2 {
@@ -1067,7 +1170,7 @@
     display: grid;
     gap: 0.25rem 2rem;
     padding-block: 1rem;
-    border-top: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-line);
   }
 
   .certs li:first-child {

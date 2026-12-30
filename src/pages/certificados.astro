@@ -1,5 +1,4 @@
 ---
-import Landscape from '../components/Landscape.astro';
 import Layout from '../layouts/Layout.astro';
 import { certificates, certificateTopics } from '../data/certificates';
 
@@ -32,7 +31,7 @@ const groups = certificateTopics.map((topic) => ({
         </ul>
       </nav>
     </div>
-    <div class="scene scene-short"><Landscape /></div>
+    <div class="checker-strip" aria-hidden="true"></div>
   </section>
 
   <div class="wrap topic-groups">

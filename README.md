@@ -5,8 +5,8 @@ Bienvenido a mi espacio profesional. Soy un Ingeniero de Sistemas enfocado en la
 ## 🛠️ Stack Tecnológico
 
 - **Core:** Astro & TypeScript
-- **Styling:** Tailwind CSS v4 y estilos propios en `src/styles/global.css` (paisaje minero en verde malaquita y cobre)
-- **Tipografía:** Geist, servida localmente desde `public/fonts/` (SIL OFL 1.1, licencia incluida)
+- **Styling:** Tailwind CSS v4 y estilos propios en `src/styles/global.css` (ilustración a tinta sobre degradado azul, con damero, amarillo y rosa)
+- **Tipografía:** Dela Gothic One en los títulos y Geist en el texto, servidas localmente desde `public/fonts/` (SIL OFL 1.1, licencias incluidas)
 - **Backend:** Spring Boot & Rust
 - **Cloud/DevOps:** Docker, Azure & AWS
 
@@ -24,7 +24,8 @@ npm run preview  # Preview del build
 - `src/pages/`: inicio (`index.astro`), `certificados.astro` y `404.astro`.
 - `src/data/`: contenido del portafolio y del catálogo de certificados.
 - `src/layouts/Layout.astro`: metadatos, salto al contenido y mejoras progresivas.
-- `src/components/`: cabecera, pie de página, proyectos y tecnologías. `Landscape` y `Truck` dibujan la mina, y `WeighScene` anima el pesaje de la portada.
+- `src/components/`: cabecera, pie de página, proyectos y tecnologías. `Drawing` muestra las ilustraciones, `Fieldwork` las viñetas de la operación y `WeighScene` anima el pesaje de la portada.
+- `src/lib/tinta.ts`: dibujo a tinta en perspectiva, proyectado a SVG al compilar. Cada ilustración (volquete, buque, planta y laboratorio) está en `src/lib/escenas/`.
 
 El contenido se puede leer sin JavaScript y las animaciones respetan
 `prefers-reduced-motion`. `PLAN-REDISENO.md` describe un estilo anterior.
