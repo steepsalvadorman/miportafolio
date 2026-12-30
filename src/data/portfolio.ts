@@ -36,6 +36,12 @@ export interface Achievement {
   description: string;
 }
 
+export interface FieldworkItem {
+  drawing: 'buque' | 'planta' | 'laboratorio';
+  title: string;
+  description: string;
+}
+
 export interface Interest {
   title: string;
   description: string;
@@ -49,7 +55,7 @@ export const personalInfo = {
   email: 'steepbsm@gmail.com',
   linkedin: 'linkedin.com/in/steepsalvador',
   github: 'github.com/steepsalvadorman',
-  cv: '/cv/Steep-Salvador-CV.pdf?v=7',
+  cv: '/cv/Steep-Salvador-CV.pdf?v=8',
 };
 
 export const summary =
@@ -87,7 +93,8 @@ export const experience: Experience[] = [
       'Desarrollo del Sistema Integrado de Gestión.',
       'Oracle Aconex conectado a Power BI.',
       'Flujos automatizados en Power Platform.',
-      'Soporte en auditorías ISO 9001 y BASC.',
+      'Balanzas y buretas del laboratorio conectadas al LIMS.',
+      'Soporte en auditorías ISO 9001, ISO 37001 y BASC.',
     ],
   },
   {
@@ -142,6 +149,24 @@ export const achievements: Achievement[] = [
   {
     title: 'Flota de buques',
     description: 'Checklists de buques de ácido sulfúrico pasados a Power Apps.',
+  },
+];
+
+export const fieldwork: FieldworkItem[] = [
+  {
+    drawing: 'buque',
+    title: 'Buques de ácido sulfúrico',
+    description: 'Pasé los checklists de los buques a Power Apps.',
+  },
+  {
+    drawing: 'planta',
+    title: 'Plantas de óxidos y concentradora',
+    description: 'Di soporte en las auditorías ISO 9001 e ISO 37001.',
+  },
+  {
+    drawing: 'laboratorio',
+    title: 'Laboratorio químico',
+    description: 'Configuré balanzas y buretas para que envíen sus lecturas al LIMS.',
   },
 ];
 

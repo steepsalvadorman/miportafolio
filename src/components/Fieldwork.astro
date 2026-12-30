@@ -1,0 +1,28 @@
+---
+import { fieldwork } from '../data/portfolio';
+import Drawing from './Drawing.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section id="operacion" aria-labelledby="operacion-titulo" class="fieldwork">
+  <div class="wrap">
+    <SectionHeading
+      id="operacion-titulo"
+      title="En la operación"
+      intro="Mi trabajo en Marcobre: buques, plantas y laboratorio químico."
+    />
+  </div>
+  <ul class="page">
+    {
+      fieldwork.map((item) => (
+        <li class={`panel panel-${item.drawing}`} data-reveal>
+          <Drawing name={item.drawing} />
+          <div class="caption">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

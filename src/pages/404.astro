@@ -1,7 +1,6 @@
 ---
-import Landscape from '../components/Landscape.astro';
+import Drawing from '../components/Drawing.astro';
 import Layout from '../layouts/Layout.astro';
-import Truck from '../components/Truck.astro';
 ---
 
 <Layout title="Página no encontrada | Steep Salvador" description="La página solicitada no existe." noindex>
@@ -11,6 +10,6 @@ import Truck from '../components/Truck.astro';
       <p class="lead">Puede que el enlace haya cambiado. Desde el inicio llegas a los proyectos, la experiencia y el contacto.</p>
       <div class="actions"><a href="/" class="btn btn-solid">Volver al inicio</a></div>
     </div>
-    <div class="scene scene-short"><Landscape><Truck x={760} y={500} /></Landscape></div>
+    <div class="truck-crop"><Drawing name="volquete" /></div>
   </section>
 </Layout>
