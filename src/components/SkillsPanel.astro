@@ -12,16 +12,18 @@ const { skills } = Astro.props;
 const ordered = [...skills].sort(
   (a, b) => Number(b.category === 'Backend') - Number(a.category === 'Backend'),
 );
+
+const codigo = (nombre: string) => (nombre === 'Bases de datos' ? 'BD' : nombre.slice(0, 2).toUpperCase());
 ---
 
-<section id="tecnologias" aria-labelledby="tecnologias-titulo" class="band band-ink">
+<section id="tecnologias" aria-labelledby="tecnologias-titulo" class="band">
   <div class="wrap">
     <SectionHeading id="tecnologias-titulo" title="Tecnologías" intro="Las piezas con las que armo cada sistema." />
     <dl class="chips" data-reveal>
       {
         ordered.map((group) => (
           <div class="chip">
-            <dt>{group.category}</dt>
+            <dt><span class="chip-code" aria-hidden="true">{codigo(group.category)}</span>{group.category}</dt>
             <dd>{group.skills.join(', ')}</dd>
           </div>
         ))
