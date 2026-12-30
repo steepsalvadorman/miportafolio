@@ -4,7 +4,9 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SkillsPanel from '../components/SkillsPanel.astro';
-import SystemArt from '../components/SystemArt.astro';
+import Jefe from '../components/Jefe.astro';
+import Mecha from '../components/Mecha.astro';
+import Mina from '../components/Mina.astro';
 import {
   achievements,
   education,
@@ -66,22 +68,22 @@ const personSchema = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
 
   <section id="portafolio" aria-labelledby="hero-titulo" class="hero">
+    <Mina />
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">{personalInfo.title}</p>
-        <h1 id="hero-titulo">{personalInfo.name}<span aria-hidden="true">.</span></h1>
-        <p class="role">{personalInfo.headline}</p>
+        <h1 id="hero-titulo">{personalInfo.name}</h1>
+        <p class="role">{personalInfo.title} y {personalInfo.headline.toLowerCase()}</p>
         <p class="lead">{summary}</p>
         <div class="actions">
           <a href={email} class="btn btn-solid">Contactar por correo</a>
           <a href={personalInfo.cv} download class="btn btn-line"><Icon name="download" /> Descargar CV</a>
         </div>
       </div>
-      <SystemArt />
+      <Mecha />
     </div>
   </section>
 
-  <section id="proyectos" aria-labelledby="proyectos-titulo" class="band">
+  <section id="proyectos" aria-labelledby="proyectos-titulo" class="band band-azul">
     <div class="wrap">
       <SectionHeading
         id="proyectos-titulo"
@@ -103,6 +105,7 @@ const personSchema = {
         {
           moreProjects.map((project) => (
             <li>
+              <Jefe id={project.id} />
               <h4 id={projectAnchor(project.id)}>{project.title}</h4>
               <div>
                 <p>{project.description}</p>
@@ -150,6 +153,7 @@ const personSchema = {
   </section>
 
   <section aria-label="Resultados" class="band results-band">
+    <div class="checker-strip" aria-hidden="true"></div>
     <div class="wrap">
       <p class="tagline">{tagline}</p>
       <ul class="results" data-reveal>
@@ -163,6 +167,7 @@ const personSchema = {
         }
       </ul>
     </div>
+    <div class="checker-strip" aria-hidden="true"></div>
   </section>
 
   <SkillsPanel skills={skills} />
@@ -207,7 +212,7 @@ const personSchema = {
     </div>
   </section>
 
-  <section id="contacto" aria-labelledby="contacto-titulo" class="band contact">
+  <section id="contacto" aria-labelledby="contacto-titulo" class="band band-azul contact">
     <div class="wrap">
       <div>
         <h2 id="contacto-titulo">¿Tienes un sistema que construir, probar o integrar?</h2>

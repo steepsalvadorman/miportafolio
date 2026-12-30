@@ -1,0 +1,13 @@
+---
+import { jefe } from '../lib/pixel/jefes';
+import Trazos from './Trazos.astro';
+
+interface Props {
+  id: number;
+}
+const { id } = Astro.props;
+---
+
+<div class="retrato" aria-hidden="true">
+  <svg viewBox="0 0 32 32" shape-rendering="crispEdges"><Trazos trazos={jefe(id)} /></svg>
+</div>
