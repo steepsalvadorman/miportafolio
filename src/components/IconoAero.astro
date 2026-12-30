@@ -1,0 +1,38 @@
+---
+/** Ícono de aplicación brillante, uno por proyecto. */
+interface Props {
+  id: number;
+}
+const { id } = Astro.props;
+
+const iconos: Record<number, { color: [string, string]; dibujo: string }> = {
+  // WeighFlow IoT: balanza
+  1: { color: ['#7fdc2a', '#1f7d12'], dibujo: '<path d="M16 18h32M32 18v6"/><path d="M14 48l4-24h28l4 24z" fill="#fff" stroke="none"/><path d="M24 38a8 8 0 0 1 16 0M32 38l4-5" stroke="#1f7d12"/>' },
+  // DaiBot: transmisión
+  2: { color: ['#c08bff', '#5a21b8'], dibujo: '<rect x="13" y="19" width="38" height="26" rx="6" fill="#fff" stroke="none"/><path d="M28 26v12l11-6z" fill="#5a21b8" stroke="none"/><path d="M24 51h16"/>' },
+  // E-commerce: cajas de servicios
+  3: { color: ['#4cc8ff', '#0058b4'], dibujo: '<g fill="#fff" stroke="none"><rect x="25" y="13" width="14" height="14" rx="3"/><rect x="12" y="37" width="14" height="14" rx="3"/><rect x="38" y="37" width="14" height="14" rx="3"/></g><path d="M32 27v5M19 37v-5h26v5"/>' },
+  // Evaluador ROSA: silla y postura
+  4: { color: ['#ffc14a', '#c25a00'], dibujo: '<circle cx="30" cy="17" r="5" fill="#fff" stroke="none"/><path d="M29 25v14h11l3 11M21 24v20h14M28 44v7"/>' },
+  // Balanzas TI420: señal del equipo
+  5: { color: ['#4fe0d2', '#007a80'], dibujo: '<rect x="14" y="16" width="36" height="32" rx="5" fill="#fff" stroke="none"/><path d="M19 33h6l4-9 6 16 4-7h6" stroke="#007a80"/>' },
+  // SAGA: eventos que van y vuelven
+  6: { color: ['#ff9aa8', '#b81848'], dibujo: '<path d="M16 27h28l-7-7M48 37H20l7 7"/>' },
+  // CodeCraft Peru: comunidad
+  7: { color: ['#8fb6ff', '#2444b8'], dibujo: '<path d="M25 21 14 32l11 11M39 21l11 11-11 11"/>' },
+};
+const { color, dibujo } = iconos[id]!;
+---
+
+<svg class="icono-aero" viewBox="0 0 64 64" aria-hidden="true">
+  <defs>
+    <linearGradient id={`ia${id}`} x2="0" y2="1"><stop stop-color={color[0]} /><stop offset=".95" stop-color={color[1]} /></linearGradient>
+    <radialGradient id={`ib${id}`} cx=".5" cy="1.05" r=".7"><stop stop-color="#fff" stop-opacity=".6" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+    <linearGradient id={`ic${id}`} x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".78" /><stop offset="1" stop-color="#fff" stop-opacity=".12" /></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill={`url(#ia${id})`} />
+  <rect x="1" y="1" width="62" height="62" rx="16" fill={`url(#ib${id})`} />
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" set:html={dibujo} />
+  <path d="M4 17C4 9 9 4 17 4h30c8 0 13 5 13 13v9C44 34 20 34 4 26z" fill={`url(#ic${id})`} />
+  <rect x="1.75" y="1.75" width="60.5" height="60.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" />
+</svg>

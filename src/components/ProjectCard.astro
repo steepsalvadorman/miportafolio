@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import Jefe from './Jefe.astro';
+import IconoAero from './IconoAero.astro';
 import type { Project } from '../data/portfolio';
 
 interface Props {
@@ -13,10 +13,14 @@ const flowLabels = ['Entrada', 'Proceso', 'Salida'];
 ---
 
 <article class="project">
-  <Jefe id={project.id} />
+  <header>
+    <IconoAero id={project.id} />
+    <div>
+      <h3 id={anchor}>{project.title}</h3>
+      <p>{project.description}</p>
+    </div>
+  </header>
   <div class="project-text">
-    <h3 id={anchor}>{project.title}</h3>
-    <p>{project.description}</p>
     {
       project.flow && (
         <dl class="flow">
@@ -29,7 +33,9 @@ const flowLabels = ['Entrada', 'Proceso', 'Salida'];
         </dl>
       )
     }
-    <p class="tech"><span class="sr-only">Tecnologías: </span>{project.technologies.join(', ')}</p>
+    <ul class="tech" aria-label="Tecnologías">
+      {project.technologies.map((tech) => <li>{tech}</li>)}
+    </ul>
     <div class="project-links">
       {
         project.githubUrl && (

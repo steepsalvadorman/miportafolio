@@ -21,7 +21,19 @@ const links = [
             </li>
           ))
         }
+        <li class="repite"><button type="button" class="js-only" data-repite-intro>Repetir intro</button></li>
       </ul>
     </nav>
   </div>
 </footer>
+
+<script>
+  document.querySelector('[data-repite-intro]')?.addEventListener('click', () => {
+    try {
+      sessionStorage.removeItem('intro');
+    } catch {}
+    history.scrollRestoration = 'manual';
+    if (location.pathname === '/' && !location.hash) location.reload();
+    else location.href = '/';
+  });
+</script>

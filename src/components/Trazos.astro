@@ -1,8 +1,0 @@
----
-interface Props {
-  trazos: { fill: string; d: string }[];
-}
-const { trazos } = Astro.props;
----
-
-{trazos.map((trazo) => <path fill={trazo.fill} d={trazo.d} />)}

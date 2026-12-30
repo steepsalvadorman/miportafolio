@@ -29,7 +29,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#0b0d2a" />
+    <meta name="theme-color" content="#02478f" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:site_name" content="Steep Salvador" />
@@ -40,13 +40,36 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    {
+      current === 'inicio' && (
+        <script is:inline>
+            // Intro: una vez por visita, sin movimiento reducido y solo si se entra por arriba.
+            (() => {
+              const raiz = document.documentElement;
+              let vista = false;
+              try {
+                vista = sessionStorage.getItem('intro') === 'vista';
+                sessionStorage.setItem('intro', 'vista');
+              } catch {}
+              if (vista || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              raiz.classList.add('intro');
+              const eventos = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+              const termina = () => {
+                raiz.classList.remove('intro');
+                eventos.forEach((e) => removeEventListener(e, termina));
+              };
+              eventos.forEach((e) => addEventListener(e, termina, { passive: true }));
+              setTimeout(termina, 3200);
+            })();
+        </script>
+      )
+    }
     <slot name="head" />
   </head>
   <body>

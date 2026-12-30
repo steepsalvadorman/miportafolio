@@ -1,0 +1,43 @@
+<svg viewBox="0 0 200 200" aria-hidden="true">
+  <defs>
+    <linearGradient id="marco" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".18" stop-color="#a0e4ff"/>
+      <stop offset=".6" stop-color="#2989d6"/>
+      <stop offset="1" stop-color="#b7faff"/>
+    </linearGradient>
+    <linearGradient id="pantalla" x2=".35" y2="1">
+      <stop stop-color="#003275"/>
+      <stop offset=".65" stop-color="#0255af"/>
+      <stop offset="1" stop-color="#00acd9"/>
+    </linearGradient>
+    <linearGradient id="reflejo" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".04"/>
+    </linearGradient>
+    <path id="chispa" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" fill="white"/>
+  </defs>
+  <g transform="rotate(-8 100 100)" class="editor">
+    <rect x="29" y="44" width="142" height="112" rx="15" fill="url(#marco)" stroke="#efffff" stroke-width="2"/>
+    <rect x="33" y="48" width="134" height="104" rx="12" fill="url(#pantalla)" stroke="#00367e"/>
+    <path d="M33 66V60Q33 48 45 48H155Q167 48 167 60V66Z" fill="#70d6ff"/>
+    <circle cx="46" cy="57" r="4" fill="#006aca"/>
+    <circle cx="58" cy="57" r="4" fill="#fff"/>
+    <circle cx="70" cy="57" r="4" fill="#aaff25"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 89L60 105L80 121M120 89L140 105L120 121" stroke="#fff" stroke-width="10"/>
+      <path d="M108 80L92 130" stroke="#baff30" stroke-width="9"/>
+      <path d="M46 140H65M71 140H85M131 57H155" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+      <path d="M137 137H154" stroke="#baff30" stroke-width="4"/>
+    </g>
+    <path d="M34 110V60Q34 49 45 49H155Q166 49 166 60V76Q110 74 34 110" fill="url(#reflejo)"/>
+  </g>
+  <use href="#chispa" transform="translate(22 82) scale(1.4)"/>
+  <use href="#chispa" transform="translate(149 29)"/>
+  <use href="#chispa" transform="translate(163 157) scale(.75)"/>
+</svg>
+
+<style>
+  svg { display: block; width: 100%; }
+  .editor { filter: drop-shadow(0 6px 5px #003a7966); }
+</style>

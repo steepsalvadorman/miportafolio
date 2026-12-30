@@ -1,12 +1,12 @@
 ---
-const dibujos = {
-  'arrow-right': ['    #    ', '    ##   ', '    ###  ', '######## ', '#########', '######## ', '    ###  ', '    ##   ', '    #    '],
-  'arrow-up-right': ['  #######', '  #######', '     ####', '    #####', '   ### ##', '  ###  ##', ' ###   ##', '###      ', ' #       '],
-  copy: ['######   ', '#    #   ', '#  ######', '#  #    #', '#  #    #', '####    #', '   #    #', '   #    #', '   ######'],
-  download: ['   ###   ', '   ###   ', '   ###   ', '######## ', ' ####### ', '  #####  ', '   ###   ', '         ', '#########'],
+const paths = {
+  'arrow-right': '<path d="M40 128h176M144 56l72 72-72 72"/>',
+  'arrow-up-right': '<path d="M64 192 192 64M88 64h104v104"/>',
+  copy: '<path d="M40 88h128v128H40zM88 88V40h128v128h-48"/>',
+  download: '<path d="M128 40v128M72 112l56 56 56-56M40 216h176"/>',
 };
 
-export type IconName = keyof typeof dibujos;
+export type IconName = keyof typeof paths;
 
 interface Props {
   name: IconName;
@@ -14,11 +14,16 @@ interface Props {
 }
 
 const { name, class: className } = Astro.props;
-const d = dibujos[name]
-  .flatMap((fila, y) => [...fila.matchAll(/#+/g)].map((tramo) => `M${tramo.index} ${y}h${tramo[0].length}v1h-${tramo[0].length}z`))
-  .join('');
 ---
 
-<svg viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" class:list={['icon', className]}>
-  <path d={d} />
-</svg>
+<svg
+  viewBox="0 0 256 256"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="22"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class:list={['icon', className]}
+  set:html={paths[name]}
+/>

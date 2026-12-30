@@ -24,7 +24,9 @@ const external = [
 
 <header class="site-header">
   <div class="bar">
-    <a href="/" aria-current={current === 'inicio' ? 'page' : undefined} class="brand">{personalInfo.name}</a>
+    <a href="/" aria-current={current === 'inicio' ? 'page' : undefined} class="brand">
+      <span aria-hidden="true">&lt;/&gt;</span>{personalInfo.name}
+    </a>
 
     <nav aria-label="Principal" class="site-nav">
       <ul>
@@ -138,7 +140,7 @@ const external = [
       }
     });
 
-    window.matchMedia('(min-width: 72rem)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 60rem)').addEventListener('change', (event) => {
       if (event.matches && isOpen()) close(false);
     });
   }
